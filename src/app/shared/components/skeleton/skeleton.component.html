@@ -1,9 +1,8 @@
-@for (item of items; track $index) {
+@for (item of items(); track item) {
   <div
-    class="oefa-skeleton"
-    [ngClass]="'skeleton-' + variant"
-    [style.width]="width"
-    [style.height]="height"
+    [class]="'oefa-skeleton skeleton-' + variant()"
+    [style.width]="resolvedWidth()"
+    [style.height]="height()"
     aria-hidden="true"
   ></div>
 }

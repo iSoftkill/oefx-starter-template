@@ -1,21 +1,15 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OefaBentoKpiTileComponent } from '../../shared/components/bento-kpi-tile/bento-kpi-tile.component';
+import { OefaPageLayoutComponent } from '../../shared';
 
 @Component({
   selector: 'app-design-system-bento-kpi',
   standalone: true,
-  imports: [CommonModule, OefaBentoKpiTileComponent],
+  imports: [CommonModule, OefaBentoKpiTileComponent, OefaPageLayoutComponent],
   template: `
+  <oefa-page-layout title="Bento KPI Tiles (&lt;oefa-bento-kpi-tile&gt;)" subtitle="Tarjetas modulares para tableros de control con rellenos suaves, esquinas de 20px y micro-gráficos contextuales." [fit]="false">
     <div class="ds-container">
-      <div class="ds-header">
-        <div>
-          <h2>📊 Bento KPI Tiles (&lt;oefa-bento-kpi-tile&gt;)</h2>
-          <p class="subtitle">Tarjetas modulares para tableros de control con rellenos suaves, esquinas de 20px y micro-gráficos contextuales.</p>
-        </div>
-        <span class="ds-badge">MOLÉCULA BENTO</span>
-      </div>
-
       <!-- SECCIÓN 1: Cuadrícula en Vivo de Bento KPI Tiles -->
       <div class="card ds-card">
         <div class="card-header">
@@ -141,6 +135,7 @@ import &#123; OefaBentoKpiTileComponent &#125; from '&#64;shared';
         </div>
       </div>
     </div>
+        </oefa-page-layout>
   `,
   styles: [`
     .ds-container {

@@ -1,27 +1,21 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OefaChipComponent } from '../../shared/components/chip/chip.component';
-import { OefaIconComponent } from '../../shared/components/icon/icon.component';
+import { OefaPageLayoutComponent } from '../../shared';
 
 @Component({
   selector: 'app-design-system-chips',
   standalone: true,
-  imports: [CommonModule, OefaChipComponent, OefaIconComponent],
+  imports: [CommonModule, OefaChipComponent, OefaPageLayoutComponent],
   template: `
+  <oefa-page-layout title="Chips y Etiquetas Interactivas (Átomos)" subtitle="Componente institucional &lt;oefa-chip&gt; desacoplado en forma (variant), color semántico (color), prefijo, logos/íconos y filtros accionables." [fit]="false">
     <div class="ds-container">
-      <div class="ds-header">
-        <div>
-          <h2>🏷️ Chips y Etiquetas Interactivas (Átomos)</h2>
-          <p class="subtitle">Componente institucional &lt;oefa-chip&gt; para clasificación contextual, metadatos con logos/iconos y filtros rápidos accionables.</p>
-        </div>
-        <span class="ds-badge">ÁTOMO</span>
-      </div>
 
-      <!-- Tarjeta 1: Variantes de Negocio OEFA -->
+      <!-- Tarjeta 1: Formas (variant) y Colores Semánticos (color) -->
       <div class="card ds-card">
         <div class="card-header">
-          <h3>1. Variantes Institucionales OEFA</h3>
-          <span class="text-muted">Componente tipado para clasificar información contextual sin confundirse con badges de estado transaccional.</span>
+          <h3>1. Formas (<code>variant</code>), Colores (<code>color</code>) y Prefijos</h3>
+          <span class="text-muted">Arquitectura desacoplada: combina <code>variant="pill | rounded | outlined | filter"</code> con la paleta semántica institucional.</span>
         </div>
         <div class="card-body">
           <div class="chip-spec-list">
@@ -31,38 +25,44 @@ import { OefaIconComponent } from '../../shared/components/icon/icon.component';
                 <oefa-chip variant="pill" color="success" prefix="[MNT]" label="MNT-2026-001" />
               </div>
               <div class="chip-info">
-                <strong>&lt;oefa-chip variant="project | maintenance"&gt;</strong>
-                <p>Identificadores visuales para proyectos de inversión pública e intervenciones de mantenimiento continuo.</p>
+                <strong>&lt;oefa-chip variant="pill" color="info | success" prefix="[PRY] | [MNT]" /&gt;</strong>
+                <p>Cápsula redondeada completa (default). Ideal con <code>prefix</code> para proyectos de inversión e intervenciones de mantenimiento.</p>
               </div>
             </div>
 
             <div class="chip-row">
               <div class="chip-demo">
                 <oefa-chip variant="rounded" color="neutral" label="2025-E01-013000" />
-              </div>
-              <div class="chip-info">
-                <strong>&lt;oefa-chip variant="rounded" color="neutral"&gt;</strong>
-                <p>Etiqueta en fuente monoespaciada para destacar expedientes del Sistema de Gestión Documental (SIGED).</p>
-              </div>
-            </div>
-
-            <div class="chip-row">
-              <div class="chip-demo">
                 <oefa-chip variant="rounded" color="info" label="Subdirección de Fiscalización" />
-              </div>
-              <div class="chip-info">
-                <strong>&lt;oefa-chip variant="rounded" color="info"&gt;</strong>
-                <p>Etiqueta para indicar la unidad orgánica o dirección requirente del requerimiento.</p>
-              </div>
-            </div>
-
-            <div class="chip-row">
-              <div class="chip-demo">
                 <oefa-chip variant="rounded" color="secondary" label="ENTREGABLE N° 1" />
               </div>
               <div class="chip-info">
-                <strong>&lt;oefa-chip variant="rounded" color="secondary"&gt;</strong>
-                <p>Chips compactos para la numeración y secuencia de hitos o entregables contractuales.</p>
+                <strong>&lt;oefa-chip variant="rounded" color="neutral | info | secondary" /&gt;</strong>
+                <p>Esquinas suaves para expedientes SIGED, unidades orgánicas y hitos o entregables contractuales.</p>
+              </div>
+            </div>
+
+            <div class="chip-row">
+              <div class="chip-demo">
+                <oefa-chip variant="outlined" color="primary" label="Primario" />
+                <oefa-chip variant="outlined" color="warning" label="Por vencer" />
+                <oefa-chip variant="outlined" color="error" label="Crítico" />
+                <oefa-chip variant="outlined" color="default" label="Default" />
+              </div>
+              <div class="chip-info">
+                <strong>&lt;oefa-chip variant="outlined" color="primary | warning | error | default" /&gt;</strong>
+                <p>Solo contorno con fondo transparente para etiquetas de menor peso visual sobre tarjetas o tablas.</p>
+              </div>
+            </div>
+
+            <div class="chip-row">
+              <div class="chip-demo">
+                <oefa-chip size="md" color="primary" label="Mediano (md - 26px)" />
+                <oefa-chip size="sm" color="primary" label="Compacto (sm - 22px)" />
+              </div>
+              <div class="chip-info">
+                <strong>&lt;oefa-chip size="md | sm" /&gt;</strong>
+                <p>Escala de tamaño estándar (<code>md</code>, default) y compacta (<code>sm</code>) para tablas densas y metadatos.</p>
               </div>
             </div>
           </div>
@@ -72,28 +72,29 @@ import { OefaIconComponent } from '../../shared/components/icon/icon.component';
       <!-- Tarjeta 2: Chips de Filtro Rápido Interactivo -->
       <div class="card ds-card">
         <div class="card-header">
-          <h3>2. Chips de Filtro Rápido Interactivo (Accionables)</h3>
-          <span class="text-muted">Permiten filtrar tablas y catálogos con respuesta táctil y estado activo persistente.</span>
+          <h3>2. Chips de Filtro Rápido Interactivo (<code>variant="filter"</code>)</h3>
+          <span class="text-muted">Con <code>variant="filter"</code> y <code>[active]</code> aplican estilo de selección activo, foco accesible y soporte de teclado (Enter / Espacio).</span>
         </div>
         <div class="card-body">
-          <div class="filter-chips-carousel" style="margin-bottom: 16px;">
-            <oefa-chip [active]="filtroActivo() === 'todos'" (clicked)="filtroActivo.set('todos')">
+          <div class="filter-chips-carousel" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+            <oefa-chip variant="filter" [active]="filtroActivo() === 'todos'" (clicked)="filtroActivo.set('todos')">
               Todos (11)
             </oefa-chip>
-            <oefa-chip icon="star" [active]="filtroActivo() === 'destacados'" (clicked)="filtroActivo.set('destacados')">
+            <oefa-chip variant="filter" icon="star" [active]="filtroActivo() === 'destacados'" (clicked)="filtroActivo.set('destacados')">
               Destacados (3)
             </oefa-chip>
-            <oefa-chip [active]="filtroActivo() === 'activos'" (clicked)="filtroActivo.set('activos')">
+            <oefa-chip variant="filter" [active]="filtroActivo() === 'activos'" (clicked)="filtroActivo.set('activos')">
               Activos (9)
             </oefa-chip>
-            <oefa-chip [active]="filtroActivo() === 'powerbi'" (clicked)="filtroActivo.set('powerbi')">
+            <oefa-chip variant="filter" logo="powerbi" [active]="filtroActivo() === 'powerbi'" (clicked)="filtroActivo.set('powerbi')">
               Power BI
             </oefa-chip>
-            <oefa-chip [active]="filtroActivo() === 'tableau'" (clicked)="filtroActivo.set('tableau')">
+            <oefa-chip variant="filter" logo="tableau" [active]="filtroActivo() === 'tableau'" (clicked)="filtroActivo.set('tableau')">
               Tableau
             </oefa-chip>
+            <oefa-chip variant="filter" [disabled]="true" label="Deshabilitado" />
           </div>
-          <p class="text-muted" style="font-size: 0.8125rem;">
+          <p class="text-muted" style="font-size: 0.8125rem; margin: 0;">
             Filtro seleccionado actualmente: <strong>{{ filtroActivo() }}</strong>
           </p>
         </div>
@@ -102,15 +103,16 @@ import { OefaIconComponent } from '../../shared/components/icon/icon.component';
       <!-- Tarjeta 3: Chips con Iconos, Logos y Remoción -->
       <div class="card ds-card">
         <div class="card-header">
-          <h3>3. Chips con Icono / Logo y Remoción (Removable)</h3>
-          <span class="text-muted">Para tags de filtros aplicados que el usuario puede limpiar individualmente.</span>
+          <h3>3. Chips con Icono / Logo y Remoción (<code>[removable]="true"</code>)</h3>
+          <span class="text-muted">Admiten <code>icon</code> (de <code>&lt;oefa-icon&gt;</code>), <code>logo</code> (ícono o ruta de imagen) y botón de cierre con <code>(removed)</code>.</span>
         </div>
         <div class="card-body">
           <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-            <oefa-chip icon="star" label="Destacado" />
+            <oefa-chip icon="star" color="warning" label="Destacado" />
+            <oefa-chip logo="looker" color="info" label="Looker Studio" />
             <oefa-chip icon="filter" label="Filtro Aplicado" [removable]="true" (removed)="onRemoverFiltro('Filtro Aplicado')" />
             <oefa-chip label="Área: DEAM" [removable]="true" (removed)="onRemoverFiltro('Área: DEAM')" />
-            <oefa-chip label="Año 2026" [removable]="true" (removed)="onRemoverFiltro('Año 2026')" />
+            <oefa-chip size="sm" label="Año 2026" [removable]="true" (removed)="onRemoverFiltro('Año 2026')" />
           </div>
         </div>
       </div>
@@ -119,26 +121,39 @@ import { OefaIconComponent } from '../../shared/components/icon/icon.component';
       <div class="card ds-card">
         <div class="card-header">
           <h3>4. Especificación de Uso y API</h3>
-          <span class="text-muted">Consumo simple y tipado mediante <code>variant</code>, <code>label</code>, <code>icon</code>, <code>[active]</code> y <code>(clicked)</code>.</span>
+          <span class="text-muted">Importación standalone y consumo tipado mediante <code>variant</code>, <code>color</code>, <code>prefix</code>, <code>icon</code>, <code>logo</code>, <code>[active]</code> y <code>[removable]</code>.</span>
         </div>
         <div class="card-body">
-          <pre class="code-block">&lt;!-- 1. Chips de Filtro Rápido --&gt;
-&lt;oefa-chip [active]="filtro === 'todos'" (clicked)="filtrar('todos')"&gt;Todos&lt;/oefa-chip&gt;
-&lt;oefa-chip icon="star" [active]="filtro === 'destacados'" (clicked)="filtrar('destacados')"&gt;Destacados&lt;/oefa-chip&gt;
+          <pre class="code-block">// 1. Importación en componente standalone (.ts)
+import &#123; OefaChipComponent &#125; from '../../shared';
 
-&lt;!-- 2. Chip Removible (Etiqueta de búsqueda activa) --&gt;
-&lt;oefa-chip [removable]="true" (removed)="limpiarFiltro()"&gt;
+&#64;Component(&#123;
+  standalone: true,
+  imports: [OefaChipComponent]
+&#125;)
+
+&lt;!-- 2. Chips de Filtro Rápido (requiere variant="filter" para estado activo) --&gt;
+&lt;oefa-chip variant="filter" [active]="filtro === 'todos'" (clicked)="filtrar('todos')"&gt;
+  Todos
+&lt;/oefa-chip&gt;
+&lt;oefa-chip variant="filter" icon="star" [active]="filtro === 'destacados'" (clicked)="filtrar('destacados')"&gt;
+  Destacados
+&lt;/oefa-chip&gt;
+
+&lt;!-- 3. Chip Removible (Etiqueta de búsqueda activa) --&gt;
+&lt;oefa-chip icon="filter" [removable]="true" (removed)="limpiarFiltro()"&gt;
   Filtro: Fiscalización
 &lt;/oefa-chip&gt;
 
-&lt;!-- 3. Variantes Institucionales OEFA --&gt;
+&lt;!-- 4. Formas, Colores, Prefijos y Logos --&gt;
 &lt;oefa-chip variant="pill" color="info" prefix="[PRY]" label="PRY-2026-001" /&gt;
 &lt;oefa-chip variant="rounded" color="neutral" label="2025-E01-013000" /&gt;
-&lt;oefa-chip variant="rounded" color="info" label="Subdirección de Fiscalización" /&gt;
-&lt;oefa-chip variant="rounded" color="secondary" label="ENTREGABLE N° 1" /&gt;</pre>
+&lt;oefa-chip variant="outlined" color="warning" size="sm" label="Por vencer" /&gt;
+&lt;oefa-chip logo="powerbi" label="Power BI" /&gt;</pre>
         </div>
       </div>
     </div>
+</oefa-page-layout>
   `,
   styles: [`
     .ds-container { display: flex; flex-direction: column; gap: 24px; }
@@ -152,7 +167,7 @@ import { OefaIconComponent } from '../../shared/components/icon/icon.component';
     .card-body { padding: 24px; }
 
     .chip-spec-list { display: flex; flex-direction: column; gap: 16px; }
-    .chip-row { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 16px; border: 1px solid var(--oefa-border-color); border-radius: var(--oefa-radius-md); background: var(--oefa-surface-subtle); align-items: center; }
+    .chip-row { display: grid; grid-template-columns: 280px 1fr; gap: 24px; padding: 16px; border: 1px solid var(--oefa-border-color); border-radius: var(--oefa-radius-md); background: var(--oefa-surface-subtle); align-items: center; }
     @media (max-width: 768px) { .chip-row { grid-template-columns: 1fr; gap: 12px; } }
     .chip-demo { display: flex; gap: 8px; align-items: center; justify-content: flex-start; flex-wrap: wrap; }
     .chip-info { display: flex; flex-direction: column; gap: 4px; }

@@ -18,7 +18,8 @@ export interface BreadcrumbItem {
   standalone: true,
   imports: [CommonModule, RouterModule, OefaStatusBadgeComponent],
   templateUrl: './page-header.component.html',
-  styleUrls: ['./page-header.component.scss']
+  styleUrls: ['./page-header.component.scss'],
+  host: { '[attr.title]': 'null' }
 })
 export class OefaPageHeaderComponent {
   private router = inject(Router);

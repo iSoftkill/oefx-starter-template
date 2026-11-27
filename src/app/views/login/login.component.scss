@@ -388,3 +388,13 @@
     }
   }
 }
+
+/* Ajuste para componente oefa-button */
+oefa-button.w-full {
+  display: block;
+  width: 100%;
+
+  ::ng-deep .btn {
+    width: 100%;
+  }
+}

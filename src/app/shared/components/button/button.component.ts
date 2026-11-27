@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { OefaIconComponent, OefaIconSize } from '../icon/icon.component';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'excel' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'excel' | 'danger' | 'text-link';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 export type ButtonType = 'button' | 'submit' | 'reset';
 export type ButtonIconPosition = 'left' | 'right';
@@ -16,6 +16,9 @@ export type ButtonIconPosition = 'left' | 'right';
  *
  * @example
  * <oefa-button variant="primary" icon="search" routerLink="/catalogo">Explorar</oefa-button>
+ *
+ * @example
+ * <oefa-button variant="text-link" subtitle="Detalle secundario" actionLabel="Ver ↗">Código</oefa-button>
  */
 @Component({
   selector: 'oefa-button',
@@ -35,6 +38,8 @@ export class OefaButtonComponent {
   @Input() title = '';
   @Input() icon?: string;
   @Input() iconPosition: ButtonIconPosition = 'left';
+  @Input() subtitle?: string;
+  @Input() actionLabel?: string;
   @Input() routerLink?: string | any[];
   @Input() queryParams?: Record<string, any>;
   @Output() clicked = new EventEmitter<void>();
@@ -47,6 +52,7 @@ export class OefaButtonComponent {
       ghost: 'btn-ghost',
       excel: 'btn-excel',
       danger: 'btn-danger',
+      'text-link': 'btn-text-link',
     };
     return map[this.variant];
   }

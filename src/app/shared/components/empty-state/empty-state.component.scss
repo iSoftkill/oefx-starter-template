@@ -44,8 +44,33 @@
   height: 28px;
 }
 
+/* ── Variante Error (Sin conexión / fallo BD / 500) ── */
+.estado-error .empty-icon-wrapper {
+  background-color: var(--oefa-error-container, #FFEFF1);
+  color: var(--oefa-error-root, #E51A2F);
+  border-color: var(--oefa-error-container-hc, #EEC4C9);
+}
+
+.estado-error .empty-title {
+  color: var(--oefa-error-on-container, #AA1223);
+}
+
+/* ── Variante Advertencia (Warning / Datos incompletos) ── */
+.estado-advertencia .empty-icon-wrapper {
+  background-color: var(--oefa-warning-container, #FFF0CC);
+  color: var(--oefa-warning-ui-safe, #996D00);
+  border-color: var(--oefa-warning-container-hc, #FFE199);
+}
+
+/* ── Variante Informativa ── */
+.estado-info .empty-icon-wrapper {
+  background-color: var(--oefa-primary-container, #EEF4FF);
+  color: var(--oefa-primary-root, #144AA7);
+  border-color: var(--oefa-primary-container-hc, #A4C1F4);
+}
+
 .empty-content {
-  max-width: 440px;
+  max-width: 480px;
   display: flex;
   flex-direction: column;
   gap: 6px;

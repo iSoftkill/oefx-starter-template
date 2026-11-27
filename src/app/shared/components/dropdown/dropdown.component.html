@@ -6,7 +6,7 @@
   @if (isOpen) {
     <div 
       class="dropdown-menu"
-      [ngClass]="'align-' + align"
+      [ngClass]="['align-' + align, isDropup() ? 'dropup' : '']"
       [ngStyle]="fixedPosition ? menuStyles() : null"
       (click)="handleMenuClick($event)">
       <ng-content select="[menu]" />

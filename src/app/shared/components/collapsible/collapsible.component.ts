@@ -23,7 +23,8 @@ let nextUniqueId = 0;
   standalone: true,
   imports: [CommonModule],
   templateUrl: './collapsible.component.html',
-  styleUrls: ['./collapsible.component.scss']
+  styleUrls: ['./collapsible.component.scss'],
+  host: { '[attr.title]': 'null' }
 })
 export class OefaCollapsibleComponent {
   private readonly uniqueId = `oefa-collapsible-${nextUniqueId++}`;

@@ -1,0 +1,189 @@
+:host {
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+}
+
+:host(:has(> .oefa-radio-card)) {
+  display: block;
+  width: 100%;
+}
+
+.oefa-radio {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--oefa-spacing-xs, 8px);
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  font-family: var(--oefa-font-body);
+  transition:
+    background-color var(--oefa-duration-short, 150ms) var(--oefa-ease-standard),
+    border-color var(--oefa-duration-short, 150ms) var(--oefa-ease-standard),
+    opacity var(--oefa-duration-short, 150ms) var(--oefa-ease-standard);
+
+  &.oefa-radio-disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+.oefa-radio-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+  margin-top: 2px;
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+.oefa-radio-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  line-height: 0;
+  border-radius: var(--oefa-radius-full, 9999px);
+  background-color: var(--oefa-surface-card, #ffffff);
+  border: 1.5px solid var(--oefa-neutral-400, #94a3b8);
+  transition:
+    border-color var(--oefa-duration-short, 150ms) var(--oefa-ease-standard),
+    box-shadow var(--oefa-duration-short, 150ms) var(--oefa-ease-standard);
+
+  .oefa-radio:not(.oefa-radio-disabled):hover & {
+    border-color: var(--oefa-primary-root, #144aa7);
+    background-color: var(--oefa-surface-subtle, #f8fafc);
+  }
+
+  &.oefa-radio-focused {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--oefa-focus-glow, rgba(20, 74, 167, 0.2));
+    border-color: var(--oefa-primary-root, #144aa7);
+  }
+}
+
+.oefa-radio-bullet {
+  display: block;
+  border-radius: var(--oefa-radius-full, 9999px);
+  background-color: var(--oefa-primary-root, #144aa7);
+  transform: scale(0);
+  transition: transform var(--oefa-duration-short, 150ms) var(--oefa-ease-standard);
+}
+
+/* Checked state */
+.oefa-radio-checked {
+  .oefa-radio-box {
+    border-color: var(--oefa-primary-root, #144aa7);
+  }
+
+  .oefa-radio-bullet {
+    transform: scale(1);
+  }
+
+  &:not(.oefa-radio-disabled):hover .oefa-radio-box {
+    border-color: var(--oefa-primary-hover, #103d89);
+  }
+}
+
+/* Sizing */
+.oefa-radio-sm {
+  font-size: var(--oefa-font-size-xs, 0.75rem);
+
+  .oefa-radio-box {
+    width: 16px;
+    height: 16px;
+  }
+
+  .oefa-radio-bullet {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+.oefa-radio-md {
+  font-size: var(--oefa-font-size-sm, 0.875rem);
+
+  .oefa-radio-box {
+    width: 18px;
+    height: 18px;
+  }
+
+  .oefa-radio-bullet {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+.oefa-radio-lg {
+  font-size: var(--oefa-font-size-body, 1rem);
+
+  .oefa-radio-box {
+    width: 22px;
+    height: 22px;
+  }
+
+  .oefa-radio-bullet {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* Labels */
+.oefa-radio-label-group {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.oefa-radio-label {
+  font-weight: var(--oefa-font-weight-medium, 500);
+  color: var(--oefa-text-primary, #1d1d1b);
+  line-height: 1.35;
+}
+
+.oefa-radio-required {
+  color: var(--oefa-error-root, #e51a2f);
+  margin-left: 2px;
+}
+
+.oefa-radio-description {
+  font-size: 0.8em;
+  color: var(--oefa-text-muted, #475569);
+  line-height: 1.3;
+}
+
+/* Variant: Card (ideal para modales con opciones excluyentes de trámites o modos) */
+.oefa-radio-card {
+  display: flex;
+  width: 100%;
+  padding: var(--oefa-spacing-sm, 12px) var(--oefa-spacing-md, 16px);
+  border: 1.5px solid var(--oefa-border-color, #e2e8f0);
+  border-radius: var(--oefa-radius-md, 10px);
+  background-color: var(--oefa-surface-card, #ffffff);
+
+  &:not(.oefa-radio-disabled):hover {
+    border-color: var(--oefa-primary-root, #144aa7);
+    background-color: var(--oefa-surface-subtle, #f8fafc);
+  }
+
+  &.oefa-radio-checked {
+    border-color: var(--oefa-primary-root, #144aa7);
+    background-color: var(--oefa-primary-container, #eef4ff);
+  }
+}
+

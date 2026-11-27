@@ -1,21 +1,15 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OefaAlertComponent } from '../../shared/components/alert/alert.component';
+import { OefaPageLayoutComponent } from '../../shared';
 
 @Component({
   selector: 'app-design-system-alerts',
   standalone: true,
-  imports: [CommonModule, OefaAlertComponent],
+  imports: [CommonModule, OefaAlertComponent, OefaPageLayoutComponent],
   template: `
+  <oefa-page-layout title="Alertas Institucionales en Bloque (Moléculas)" subtitle="Componente &lt;oefa-alert&gt; con 5 variantes semánticas, contraste verificado y accesibilidad WCAG 2.2." [fit]="false">
     <div class="ds-container">
-      <div class="ds-header">
-        <div>
-          <h2>📢 Alertas Institucionales en Bloque (Moléculas)</h2>
-          <p class="subtitle">Componente &lt;oefa-alert&gt; con 5 variantes semánticas, contraste verificado y accesibilidad WCAG 2.2.</p>
-        </div>
-        <span class="ds-badge">MOLÉCULA</span>
-      </div>
-
       <!-- Sección 1: Estados Semánticos de Alerta -->
       <div class="card ds-card">
         <div class="card-header">
@@ -116,6 +110,7 @@ import { OefaAlertComponent } from '../../shared/components/alert/alert.componen
         </div>
       </div>
     </div>
+</oefa-page-layout>
   `,
   styles: [`
     .ds-container { display: flex; flex-direction: column; gap: 24px; }
@@ -145,4 +140,4 @@ import { OefaAlertComponent } from '../../shared/components/alert/alert.componen
     }
   `]
 })
-export class DesignSystemAlertsComponent {}
+export class DesignSystemAlertsComponent { }

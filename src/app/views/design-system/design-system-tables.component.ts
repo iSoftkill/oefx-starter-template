@@ -1,69 +1,43 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OefaPaginationComponent } from '../../shared/components/pagination/pagination.component';
-import { OefaEmptyStateComponent } from '../../shared/components/empty-state/empty-state.component';
-import { OefaSpinnerComponent } from '../../shared/components/spinner/spinner.component';
 import { OefaStatusBadgeComponent } from '../../shared/components/status-badge/status-badge.component';
 import { OefaTableComponent, TableColumn, TableDensity } from '../../shared/components/table/table.component';
 import { OefaButtonComponent } from '../../shared/components/button/button.component';
+import { OefaChipComponent } from '../../shared/components/chip/chip.component';
+import { OefaPageLayoutComponent } from '../../shared';
 
 @Component({
   selector: 'app-design-system-tables',
   standalone: true,
   imports: [
-    CommonModule, 
-    OefaPaginationComponent, 
-    OefaStatusBadgeComponent, 
-    OefaTableComponent, 
-    OefaButtonComponent
+    CommonModule,
+    OefaPaginationComponent,
+    OefaStatusBadgeComponent,
+    OefaTableComponent,
+    OefaButtonComponent,
+    OefaChipComponent,
+    OefaPageLayoutComponent
   ],
   template: `
+  <oefa-page-layout title="Tablas y Matrices Institucionales (Organismos)" subtitle="Demostración en vivo de los patrones de tablas y matrices de datos institucionales de alta densidad usando <code>&lt;oefa-table&gt;</code>." [fit]="false">
     <div class="ds-container">
-      <div class="ds-header">
-        <div>
-          <h2>📊 Tablas y Matrices Institucionales (Organismos)</h2>
-          <p class="subtitle">Demostración en vivo de los 3 patrones de tablas y matrices de datos institucionales de alta densidad según el estándar OEFA.</p>
-        </div>
-        <span class="ds-badge">ORGANISMO</span>
-      </div>
-
       <!-- Tabla 1: Data Table Estándar con Paginador Reutilizable -->
       <div class="card ds-card">
         <div class="card-header">
-          <h3>1. Tabla de Datos Estándar (.data-table) + Paginador Reutilizable (&lt;oefa-pagination&gt;)</h3>
+          <h3>1. Tabla de Datos Estándar (&lt;oefa-table&gt;) + Paginador Reutilizable (&lt;oefa-pagination&gt;)</h3>
           <span class="text-muted">Uso: Bandejas generales por órdenes, listas de usuarios, nodos del árbol y catálogos administrativos.</span>
         </div>
-        <div class="card-body" style="padding-bottom: 0;">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th style="width: 140px;">N° Orden</th>
-                <th>Proveedor / Razón Social</th>
-                <th>Área Solicitante</th>
-                <th style="width: 110px;">Fecha Notif.</th>
-                <th style="width: 120px;">Monto Total</th>
-                <th style="width: 120px;">Estado</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="font-mono font-semibold color-primary">OS-00019-2026</td>
-                <td class="font-medium">FERNANDEZ JACOBO ISABEL MERCEDES</td>
-                <td><span class="area-chip">Administrativo</span></td>
-                <td class="font-mono">08/01/2026</td>
-                <td class="font-mono font-semibold">S/ 39,000.00</td>
-                <td><oefa-status-badge status="FINALIZADO"></oefa-status-badge></td>
-              </tr>
-              <tr>
-                <td class="font-mono font-semibold color-primary">OS-00023-2026</td>
-                <td class="font-medium">BARRETO ENCISO ADA MIRELLA</td>
-                <td><span class="area-chip">Administrativo</span></td>
-                <td class="font-mono">08/01/2026</td>
-                <td class="font-mono font-semibold">S/ 39,000.00</td>
-                <td><oefa-status-badge status="FINALIZADO"></oefa-status-badge></td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="card-body" style="padding-bottom: 16px;">
+          <ng-template #areaTpl let-val>
+            <oefa-chip variant="rounded" color="primary" size="sm" [label]="val" />
+          </ng-template>
+
+          <oefa-table
+            [columns]="stdColumns"
+            [data]="stdData"
+            [cellTemplates]="{ area: areaTpl }"
+          ></oefa-table>
         </div>
 
         <!-- Paginador Reutilizable OEFA -->
@@ -77,120 +51,96 @@ import { OefaButtonComponent } from '../../shared/components/button/button.compo
           (pageSizeChange)="demoPageSize.set($event)" />
       </div>
 
-      <!-- Tabla 2: Matriz Plana Tipo Excel -->
+      <!-- Tabla 2: Matriz Plana Tipo Excel con Celdas Agrupadas -->
       <div class="card ds-card">
         <div class="card-header">
-          <h3>2. Matriz Plana Tipo Excel con Celdas Agrupadas (.excel-data-table)</h3>
+          <h3>2. Matriz Plana Tipo Excel con Celdas Agrupadas (&lt;oefa-table&gt; + rowSpan + density="compact")</h3>
           <span class="text-muted">Uso: Vista detallada de entregables cruzando montos, fechas de vencimiento (LPAG), proyectos y SIGED.</span>
         </div>
         <div class="card-body">
-          <div class="table-wrapper">
-            <table class="excel-data-table">
-              <thead>
-                <tr>
-                  <th style="width: 160px;">N° OS / PROVEEDOR</th>
-                  <th style="width: 60px; text-align: center;">AÑO</th>
-                  <th style="width: 140px;">N° ENTREGABLE</th>
-                  <th style="width: 100px;">INICIO</th>
-                  <th style="width: 80px; text-align: center;">MÁX DÍAS</th>
-                  <th style="width: 100px;">FECHA FIN</th>
-                  <th style="width: 110px; text-align: right;">MONTO</th>
-                  <th style="width: 140px;">PROYECTO / MANT.</th>
-                  <th style="width: 130px;">SIGED</th>
-                  <th style="width: 110px;">ESTADO</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td rowspan="2" class="grouped-order-cell">
-                    <button type="button" class="btn-order-link">
-                      <span class="order-code">OS-00023-2026</span>
-                      <span class="sub-info">BARRETO ENCISO</span>
-                      <span class="link-hint">Ver Orden ↗</span>
-                    </button>
-                  </td>
-                  <td class="text-center font-mono text-muted">2026</td>
-                  <td class="font-medium text-center"><span class="del-num-badge">ENTREGABLE N° 1</span></td>
-                  <td class="font-mono">08/01/2026</td>
-                  <td class="font-mono text-center font-bold">20</td>
-                  <td class="font-mono font-semibold color-primary">27/01/2026</td>
-                  <td class="font-mono text-right font-semibold">S/ 5,850.00</td>
-                  <td><span class="project-badge badge-proyecto">[PRY] PRY-2026-001</span></td>
-                  <td><span class="siged-chip">2025-E01-013000</span></td>
-                  <td><oefa-status-badge status="FINALIZADO" label="ATENDIDO"></oefa-status-badge></td>
-                </tr>
-                <tr>
-                  <td class="text-center font-mono text-muted">2026</td>
-                  <td class="font-medium text-center"><span class="del-num-badge">ENTREGABLE N° 2</span></td>
-                  <td class="font-mono">08/01/2026</td>
-                  <td class="font-mono text-center font-bold">50</td>
-                  <td class="font-mono font-semibold color-primary">26/02/2026</td>
-                  <td class="font-mono text-right font-semibold">S/ 6,630.00</td>
-                  <td><span class="project-badge badge-mantenimiento">[MNT] MNT-2026-001</span></td>
-                  <td><span class="siged-chip">2025-E01-024767</span></td>
-                  <td><oefa-status-badge status="FINALIZADO" label="ATENDIDO"></oefa-status-badge></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <ng-template #orderGroupTpl let-row="row">
+            <oefa-button variant="text-link" [subtitle]="row.proveedor" actionLabel="Ver Orden ↗">
+              {{ row.orden }}
+            </oefa-button>
+          </ng-template>
+
+          <ng-template #entregableBadgeTpl let-val>
+            <oefa-chip variant="rounded" color="neutral" size="sm" [label]="val" />
+          </ng-template>
+
+          <ng-template #proyectoTpl let-row="row">
+            <oefa-chip
+              variant="pill"
+              [color]="row.tipoProyecto === 'PRY' ? 'primary' : 'success'"
+              size="sm"
+              [prefix]="'[' + row.tipoProyecto + ']'"
+              [label]="row.proyecto" />
+          </ng-template>
+
+          <ng-template #sigedTpl let-val>
+            <oefa-chip variant="rounded" color="neutral" size="sm" [label]="val" />
+          </ng-template>
+
+          <ng-template #atendidoTpl>
+            <oefa-status-badge status="FINALIZADO" label="ATENDIDO"></oefa-status-badge>
+          </ng-template>
+
+          <oefa-table
+            [columns]="excelColumns"
+            [data]="excelData"
+            density="compact"
+            [bordered]="true"
+            [cellTemplates]="{
+              orden: orderGroupTpl,
+              entregable: entregableBadgeTpl,
+              proyecto: proyectoTpl,
+              siged: sigedTpl,
+              estado: atendidoTpl
+            }"
+          ></oefa-table>
         </div>
       </div>
 
       <!-- Tabla 3: Acordeón Desplegable Estilo Gmail -->
       <div class="card ds-card">
         <div class="card-header">
-          <h3>3. Tabla con Filas Desplegables Estilo Gmail (.gmail-table)</h3>
+          <h3>3. Tabla con Filas Desplegables (&lt;oefa-table [expandable]="true"&gt;)</h3>
           <span class="text-muted">Uso: Inspección directa de trazabilidad e historial por entregable dentro del detalle de la orden.</span>
         </div>
         <div class="card-body">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th style="width: 55px;">N°</th>
-                <th>N° ENTREGABLE</th>
-                <th>Fecha Inicio</th>
-                <th>Plazo Otorgado</th>
-                <th>Fecha Límite</th>
-                <th>Porcentaje</th>
-                <th>Monto</th>
-                <th>Estado</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="table-row" style="background: var(--oefa-surface-submenu);">
-                <td class="font-bold">
-                  <div class="cell-num-flex">
-                    <svg class="chevron-icon rotated" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-                    <span>1</span>
-                  </div>
-                </td>
-                <td class="font-semibold">ENTREGABLE N° 1 <span class="badge-expanded-active">Abierto</span></td>
-                <td class="font-mono">08/01/2026</td>
-                <td class="font-mono">20 Días Cal.</td>
-                <td class="font-mono font-semibold color-primary">27/01/2026</td>
-                <td class="font-mono">15%</td>
-                <td class="font-mono font-semibold">S/ 5,850.00</td>
-                <td><oefa-status-badge status="FINALIZADO" label="ATENDIDO"></oefa-status-badge></td>
-              </tr>
-              <tr>
-                <td colspan="8" style="padding: 14px; background: var(--oefa-surface-subtle);">
-                  <div class="history-preview-box">
-                    <strong>📌 Historial de Trazabilidad Registrado:</strong>
-                    <p class="history-item">08/01/2026 09:00 AM — Orden notificada a locador mediante notificación electrónica zimbra.</p>
-                    <p class="history-item">27/01/2026 04:30 PM — Entregable ingresado en SIGED con expediente 2025-E01-013000. Conformidad otorgada.</p>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <ng-template #entregableExpandTpl let-val>
+            <span class="font-semibold" style="margin-right: 8px;">{{ val }}</span>
+            <oefa-chip variant="rounded" color="primary" size="sm" label="Trazabilidad" />
+          </ng-template>
+
+          <ng-template #atendidoExpandTpl>
+            <oefa-status-badge status="FINALIZADO" label="ATENDIDO"></oefa-status-badge>
+          </ng-template>
+
+          <oefa-table
+            [columns]="expandableColumns"
+            [data]="expandableData"
+            [expandable]="true"
+            [expandedRowIndices]="[0]"
+            [cellTemplates]="{ entregable: entregableExpandTpl, estado: atendidoExpandTpl }"
+          >
+            <ng-template #expandedRow let-row>
+              <div class="history-preview-box">
+                <strong>📌 Historial de Trazabilidad Registrado:</strong>
+                @for (item of row.historial; track $index) {
+                  <p class="history-item">{{ item }}</p>
+                }
+              </div>
+            </ng-template>
+          </oefa-table>
         </div>
       </div>
 
       <!-- Sección 4: Componente Standalone <oefa-table> -->
       <div class="card ds-card">
         <div class="card-header">
-          <h3>4. Componente Standalone Reutilizable (&lt;oefa-table&gt;)</h3>
-          <span class="text-muted">Componente puro con ordenamiento tipado, soporte de skeleton loader integrado, modos de densidad y cuadrícula matriz.</span>
+          <h3>4. Controles Interactivos de &lt;oefa-table&gt;</h3>
+          <span class="text-muted">Ordenamiento tipado, soporte de skeleton loader integrado, modos de densidad, rayado y cuadrícula matriz.</span>
         </div>
         <div class="card-body">
           <div style="display: flex; gap: 10px; margin-bottom: 16px; align-items: center; flex-wrap: wrap;">
@@ -256,7 +206,7 @@ import { OefaButtonComponent } from '../../shared/components/button/button.compo
                     <td style="padding: 10px; font-family: var(--oefa-font-mono);">[columns]</td>
                     <td style="padding: 10px;"><code>TableColumn[]</code></td>
                     <td style="padding: 10px;"><code>[]</code></td>
-                    <td style="padding: 10px;">Definición de columnas (key, header, sortable, align, width, type, formatter).</td>
+                    <td style="padding: 10px;">Definición de columnas (key, header, sortable, align, width, type, formatter, rowSpan).</td>
                   </tr>
                   <tr style="border-bottom: 1px solid var(--oefa-border-color);">
                     <td style="padding: 10px; font-family: var(--oefa-font-mono);">[density]</td>
@@ -271,10 +221,22 @@ import { OefaButtonComponent } from '../../shared/components/button/button.compo
                     <td style="padding: 10px;">Alterna fondo de fila par para lectura descansada en listas densas.</td>
                   </tr>
                   <tr style="border-bottom: 1px solid var(--oefa-border-color);">
-                    <td style="padding: 10px; font-family: var(--oefa-font-mono);">[bordered]</td>
+                    <td style="padding: 10px;"><code>[bordered]</code></td>
                     <td style="padding: 10px;"><code>boolean</code></td>
                     <td style="padding: 10px;"><code>false</code></td>
                     <td style="padding: 10px;">Añade delimitadores verticales de celda tipo cuadrícula Excel.</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--oefa-border-color);">
+                    <td style="padding: 10px; font-family: var(--oefa-font-mono);">[expandable]</td>
+                    <td style="padding: 10px;"><code>boolean</code></td>
+                    <td style="padding: 10px;"><code>false</code></td>
+                    <td style="padding: 10px;">Habilita filas desplegables usando <code>&lt;ng-template #expandedRow&gt;</code>.</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--oefa-border-color);">
+                    <td style="padding: 10px; font-family: var(--oefa-font-mono);">[cellTemplates]</td>
+                    <td style="padding: 10px;"><code>Record&lt;string, TemplateRef&gt;</code></td>
+                    <td style="padding: 10px;"><code>{{ '{}' }}</code></td>
+                    <td style="padding: 10px;">Renderizado personalizado por columna sin perder estilos globales.</td>
                   </tr>
                   <tr style="border-bottom: 1px solid var(--oefa-border-color);">
                     <td style="padding: 10px; font-family: var(--oefa-font-mono);">[loading]</td>
@@ -305,24 +267,9 @@ import { OefaButtonComponent } from '../../shared/components/button/button.compo
         </div>
       </div>
     </div>
+          </oefa-page-layout>
   `,
-  styles: [`
-    .ds-container { display: flex; flex-direction: column; gap: 24px; }
-    .ds-header { display: flex; justify-content: space-between; align-items: flex-start; }
-    .subtitle { font-size: 0.875rem; color: var(--oefa-text-secondary); margin-top: 4px; }
-    .ds-badge { background-color: var(--oefa-primary-container); color: var(--oefa-primary-root); font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 12px; }
-
-    .ds-card { background: var(--oefa-surface-card); border: 1px solid var(--oefa-border-color); border-radius: var(--oefa-radius-lg); }
-    .card-header { padding: 18px 24px; border-bottom: 1px solid var(--oefa-border-color); display: flex; flex-direction: column; gap: 2px; background: var(--oefa-surface-subtle); border-radius: var(--oefa-radius-lg) var(--oefa-radius-lg) 0 0; }
-    .card-header h3 { margin: 0; font-size: 1.125rem; font-weight: 700; color: var(--oefa-primary-root); }
-    .card-body { padding: 24px; overflow-x: auto; }
-
-    .cell-num-flex { display: inline-flex; align-items: center; gap: 4px; }
-    .chevron-icon.rotated { transform: rotate(90deg); }
-    .badge-expanded-active { font-size: 0.6875rem; background: var(--oefa-primary-container); color: var(--oefa-primary-root); padding: 1px 6px; border-radius: 4px; margin-left: 6px; font-weight: 600; }
-    .history-preview-box { font-size: 0.8125rem; color: var(--oefa-text-primary); display: flex; flex-direction: column; gap: 4px; }
-    .history-item { margin: 0; font-size: 0.8125rem; color: var(--oefa-text-secondary); }
-  `]
+  styleUrl: './design-system-tables.component.scss'
 })
 export class DesignSystemTablesComponent {
   demoCurrentPage = signal<number>(1);
@@ -334,6 +281,101 @@ export class DesignSystemTablesComponent {
   tableDensity = signal<TableDensity>('default');
   selectedTableRow = signal<any | null>(null);
 
+  // Sección 1: Tabla Estándar
+  stdColumns: TableColumn[] = [
+    { key: 'orden', header: 'N° Orden', width: '140px', type: 'mono' },
+    { key: 'proveedor', header: 'Proveedor / Razón Social' },
+    { key: 'area', header: 'Área Solicitante' },
+    { key: 'fecha', header: 'Fecha Notif.', width: '110px', type: 'date' },
+    { key: 'monto', header: 'Monto Total', width: '120px', type: 'currency' },
+    { key: 'estado', header: 'Estado', width: '120px', type: 'badge' }
+  ];
+
+  stdData = [
+    { orden: 'OS-00019-2026', proveedor: 'FERNANDEZ JACOBO ISABEL MERCEDES', area: 'Administrativo', fecha: '08/01/2026', monto: 'S/ 39,000.00', estado: 'FINALIZADO' },
+    { orden: 'OS-00023-2026', proveedor: 'BARRETO ENCISO ADA MIRELLA', area: 'Administrativo', fecha: '08/01/2026', monto: 'S/ 39,000.00', estado: 'FINALIZADO' }
+  ];
+
+  // Sección 2: Matriz Excel con rowSpan
+  excelColumns: TableColumn[] = [
+    {
+      key: 'orden',
+      header: 'N° OS / PROVEEDOR',
+      width: '160px',
+      rowSpan: (_row, idx) => (idx === 0 ? 2 : 0)
+    },
+    { key: 'anio', header: 'AÑO', width: '60px', align: 'center', type: 'mono' },
+    { key: 'entregable', header: 'N° ENTREGABLE', width: '140px', align: 'center' },
+    { key: 'inicio', header: 'INICIO', width: '100px', type: 'date' },
+    { key: 'maxDias', header: 'MÁX DÍAS', width: '80px', align: 'center', type: 'mono' },
+    { key: 'fin', header: 'FECHA FIN', width: '100px', type: 'date' },
+    { key: 'monto', header: 'MONTO', width: '110px', align: 'right', type: 'currency' },
+    { key: 'proyecto', header: 'PROYECTO / MANT.', width: '140px' },
+    { key: 'siged', header: 'SIGED', width: '130px' },
+    { key: 'estado', header: 'ESTADO', width: '110px', type: 'badge' }
+  ];
+
+  excelData = [
+    {
+      orden: 'OS-00023-2026',
+      proveedor: 'BARRETO ENCISO',
+      anio: '2026',
+      entregable: 'ENTREGABLE N° 1',
+      inicio: '08/01/2026',
+      maxDias: '20',
+      fin: '27/01/2026',
+      monto: 'S/ 5,850.00',
+      tipoProyecto: 'PRY',
+      proyecto: 'PRY-2026-001',
+      siged: '2025-E01-013000',
+      estado: 'FINALIZADO'
+    },
+    {
+      orden: 'OS-00023-2026',
+      proveedor: 'BARRETO ENCISO',
+      anio: '2026',
+      entregable: 'ENTREGABLE N° 2',
+      inicio: '08/01/2026',
+      maxDias: '50',
+      fin: '26/02/2026',
+      monto: 'S/ 6,630.00',
+      tipoProyecto: 'MNT',
+      proyecto: 'MNT-2026-001',
+      siged: '2025-E01-024767',
+      estado: 'FINALIZADO'
+    }
+  ];
+
+  // Sección 3: Tabla con filas desplegables
+  expandableColumns: TableColumn[] = [
+    { key: 'num', header: 'N°', width: '55px', type: 'mono' },
+    { key: 'entregable', header: 'N° ENTREGABLE' },
+    { key: 'inicio', header: 'Fecha Inicio', type: 'date' },
+    { key: 'plazo', header: 'Plazo Otorgado', type: 'mono' },
+    { key: 'limite', header: 'Fecha Límite', type: 'date' },
+    { key: 'porcentaje', header: 'Porcentaje', type: 'mono' },
+    { key: 'monto', header: 'Monto', type: 'currency' },
+    { key: 'estado', header: 'Estado', type: 'badge' }
+  ];
+
+  expandableData = [
+    {
+      num: '1',
+      entregable: 'ENTREGABLE N° 1',
+      inicio: '08/01/2026',
+      plazo: '20 Días Cal.',
+      limite: '27/01/2026',
+      porcentaje: '15%',
+      monto: 'S/ 5,850.00',
+      estado: 'FINALIZADO',
+      historial: [
+        '08/01/2026 09:00 AM — Orden notificada a locador mediante notificación electrónica zimbra.',
+        '27/01/2026 04:30 PM — Entregable ingresado en SIGED con expediente 2025-E01-013000. Conformidad otorgada.'
+      ]
+    }
+  ];
+
+  // Sección 4: Controles interactivos
   tableColumns: TableColumn[] = [
     { key: 'numero', header: 'N° Orden', sortable: true, width: '150px', type: 'mono' },
     { key: 'proveedor', header: 'Proveedor', sortable: true },

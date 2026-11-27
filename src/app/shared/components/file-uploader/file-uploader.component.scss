@@ -20,7 +20,7 @@
 }
 
 .required-indicator {
-  color: var(--oefa-error-ui-safe, var(--oefa-error-root));
+  color: var(--oefa-error-root, var(--oefa-error-root));
 }
 
 .sr-only {
@@ -65,7 +65,7 @@
   }
 
   &.has-error {
-    border-color: var(--oefa-error-ui-safe, var(--oefa-error-root));
+    border-color: var(--oefa-error-root, var(--oefa-error-root));
     background-color: var(--oefa-error-container);
   }
 
@@ -120,7 +120,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--oefa-error-ui-safe, var(--oefa-error-root));
+  color: var(--oefa-error-root, var(--oefa-error-root));
   font-size: 0.75rem;
   font-weight: 600;
   margin-top: 2px;
@@ -199,7 +199,7 @@
   transition: all var(--oefa-duration-short, 150ms) var(--oefa-ease-standard, ease);
 
   &:hover {
-    color: var(--oefa-error-ui-safe, var(--oefa-error-root));
+    color: var(--oefa-error-root, var(--oefa-error-root));
     background-color: var(--oefa-error-container);
   }
 

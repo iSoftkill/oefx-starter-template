@@ -2,24 +2,16 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OefaButtonComponent } from '../../shared/components/button/button.component';
 import { OefaIconButtonComponent } from '../../shared/components/icon-button/icon-button.component';
+import { OefaIconComponent } from '../../shared/components/icon/icon.component';
 import { OefaPageLayoutComponent } from '../../shared/components/page-layout/page-layout.component';
 
 @Component({
   selector: 'app-design-system-buttons',
   standalone: true,
-  imports: [CommonModule, OefaButtonComponent, OefaIconButtonComponent, OefaPageLayoutComponent],
+  imports: [CommonModule, OefaButtonComponent, OefaIconButtonComponent, OefaIconComponent, OefaPageLayoutComponent],
   template: `
-  <oefa-page-layout title="🎨 Catálogo Integral de Colores & Tokens OEFA" subtitle="Tokens semánticos de color, escalas monocromáticas (tonal ramps 10–99), contrastes normados y guía de
-          aplicación en componentes institucionales." [fit]="false">
+  <oefa-page-layout title="Botones y Acciones de Interfaz (Átomos)" subtitle="Componentes &lt;oefa-button&gt; y &lt;oefa-icon-button&gt; basados estrictamente en tokens de diseño OEFA y accesibilidad WCAG 2.2 AA." [fit]="false">
     <div class="ds-container">
-      <div class="ds-header">
-        <div>
-          <h2>🔘 Botones y Acciones de Interfaz (Átomos)</h2>
-          <p class="subtitle">Componentes &lt;oefa-button&gt; y &lt;oefa-icon-button&gt; basados estrictamente en tokens de diseño OEFA y accesibilidad WCAG 2.2 AA.</p>
-        </div>
-        <span class="ds-badge">ÁTOMO</span>
-      </div>
-
       <!-- Sección 1: Variantes de Botón -->
       <div class="card ds-card">
         <div class="card-header">
@@ -30,15 +22,12 @@ import { OefaPageLayoutComponent } from '../../shared/components/page-layout/pag
           <div class="button-spec-table">
             <div class="spec-row">
               <div class="demo-col">
-                <oefa-button variant="primary">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-                  </svg>
+                <oefa-button variant="primary" icon="plus">
                   Guardar Cambios
                 </oefa-button>
               </div>
               <div class="info-col">
-                <span class="class-code">&lt;oefa-button variant="primary"&gt;</span>
+                <span class="class-code">&lt;oefa-button variant="primary" icon="plus"&gt;</span>
                 <strong>Botón Primario Institucional</strong>
                 <p>Acción principal de mayor jerarquía (Guardar, Registrar, Confirmar). Token: <code>var(--oefa-primary-root)</code>.</p>
               </div>
@@ -59,15 +48,12 @@ import { OefaPageLayoutComponent } from '../../shared/components/page-layout/pag
 
             <div class="spec-row">
               <div class="demo-col">
-                <oefa-button variant="excel">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
-                  </svg>
+                <oefa-button variant="excel" icon="download">
                   Exportar a Excel
                 </oefa-button>
               </div>
               <div class="info-col">
-                <span class="class-code">&lt;oefa-button variant="excel"&gt;</span>
+                <span class="class-code">&lt;oefa-button variant="excel" icon="download"&gt;</span>
                 <strong>Botón Especial Excel</strong>
                 <p>Estilo verde especializado para descargas de reportes y matrices tabulares (.xlsx / .csv).</p>
               </div>
@@ -75,12 +61,12 @@ import { OefaPageLayoutComponent } from '../../shared/components/page-layout/pag
 
             <div class="spec-row">
               <div class="demo-col">
-                <oefa-button variant="danger">
+                <oefa-button variant="danger" icon="trash">
                   Eliminar Orden
                 </oefa-button>
               </div>
               <div class="info-col">
-                <span class="class-code">&lt;oefa-button variant="danger"&gt;</span>
+                <span class="class-code">&lt;oefa-button variant="danger" icon="trash"&gt;</span>
                 <strong>Botón Peligro / Destructivo</strong>
                 <p>Para operaciones críticas e irreversibles (anular, eliminar, desestimar). Token: <code>var(--oefa-danger-root)</code>.</p>
               </div>
@@ -88,31 +74,56 @@ import { OefaPageLayoutComponent } from '../../shared/components/page-layout/pag
 
             <div class="spec-row">
               <div class="demo-col">
-                <oefa-button variant="ghost">
+                <oefa-button variant="ghost" icon="arrow-left">
                   Volver al Listado
                 </oefa-button>
               </div>
               <div class="info-col">
-                <span class="class-code">&lt;oefa-button variant="ghost"&gt;</span>
+                <span class="class-code">&lt;oefa-button variant="ghost" icon="arrow-left"&gt;</span>
                 <strong>Botón Ghost / Sin Borde</strong>
                 <p>Botón plano de baja densidad visual para enlaces de navegación secundaria.</p>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <div class="demo-col" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                <oefa-button variant="text-link">
+                  Ver Detalle
+                </oefa-button>
+                <oefa-button variant="text-link" icon="eye">
+                  Previsualizar (ícono izq.)
+                </oefa-button>
+                <oefa-button variant="text-link" icon="arrow-right" iconPosition="right">
+                  Ir al Registro (ícono der.)
+                </oefa-button>
+                <oefa-button
+                  variant="text-link"
+                  subtitle="RAZÓN SOCIAL / ENTIDAD"
+                  actionLabel="Ver Registro ↗">
+                  REG-2026-00023
+                </oefa-button>
+              </div>
+              <div class="info-col">
+                <span class="class-code">&lt;oefa-button variant="text-link" [icon]="..." [iconPosition]="'left'|'right'"&gt;</span>
+                <strong>Botón Text-Link (Sin ícono, con &lt;oefa-icon&gt; izq./der. o Enriquecido)</strong>
+                <p>Sin ícono por defecto. Si se pasa <code>icon</code> (usa <code>&lt;oefa-icon&gt;</code>), <code>iconPosition</code> es <code>'left'</code> por defecto y soporta <code>'right'</code>. Con <code>subtitle</code> y <code>actionLabel</code> adopta formato de tarjeta compacta.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Sección 2: Tamaños -->
+      <!-- Sección 2: Tamaños y Posición de Ícono -->
       <div class="card ds-card">
         <div class="card-header">
           <h3>2. Escala de Tamaños (&lt;oefa-button size="sm|md|lg"&gt;)</h3>
-          <span class="text-muted">Alineado a alturas táctiles mínimas WCAG (>= 44px en móviles).</span>
+          <span class="text-muted">El ícono declarado con <code>icon="..."</code> ajusta su tamaño automáticamente (<code>xs</code>, <code>sm</code>, <code>md</code>) y soporta <code>iconPosition="left|right"</code>.</span>
         </div>
         <div class="card-body">
           <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
-            <oefa-button variant="primary" size="sm">Pequeño (sm - 32px)</oefa-button>
-            <oefa-button variant="primary" size="md">Mediano (md - 40px, default)</oefa-button>
-            <oefa-button variant="primary" size="lg">Grande (lg - 48px)</oefa-button>
+            <oefa-button variant="primary" size="sm" icon="search">Pequeño (sm)</oefa-button>
+            <oefa-button variant="primary" size="md" icon="search">Mediano (md, default)</oefa-button>
+            <oefa-button variant="primary" size="lg" icon="arrow-right" iconPosition="right">Grande (lg, icon right)</oefa-button>
           </div>
         </div>
       </div>
@@ -121,11 +132,11 @@ import { OefaPageLayoutComponent } from '../../shared/components/page-layout/pag
       <div class="card ds-card">
         <div class="card-header">
           <h3>3. Estados Interactivos (Loading y Disabled)</h3>
-          <span class="text-muted">Retroalimentación visual automática mientras se procesan llamadas asíncronas.</span>
+          <span class="text-muted">Con <code>[loading]="true"</code> el botón se deshabilita y reemplaza el <code>icon</code> por un spinner automáticamente.</span>
         </div>
         <div class="card-body">
           <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
-            <oefa-button variant="primary" [loading]="true">Guardando...</oefa-button>
+            <oefa-button variant="primary" icon="check" [loading]="true">Guardando...</oefa-button>
             <oefa-button variant="secondary" [disabled]="true">Acción Deshabilitada</oefa-button>
             <oefa-button variant="danger" [disabled]="true">Eliminar Bloqueado</oefa-button>
           </div>
@@ -141,26 +152,85 @@ import { OefaPageLayoutComponent } from '../../shared/components/page-layout/pag
         <div class="card-body">
           <div class="button-spec-table">
             <div class="spec-row">
-              <div class="demo-col" style="gap: 16px;">
-                <oefa-icon-button variant="close" title="Cerrar modal" ariaLabel="Cerrar"></oefa-icon-button>
-                <oefa-icon-button variant="kebab" title="Más opciones" ariaLabel="Opciones"></oefa-icon-button>
-                <oefa-icon-button variant="default" title="Buscar" ariaLabel="Buscar">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                  </svg>
+              <div class="demo-col" style="gap: 12px; flex-wrap: wrap;">
+                <oefa-icon-button variant="close" size="sm" title="Cerrar modal"></oefa-icon-button>
+                <oefa-icon-button variant="kebab" size="md" title="Más opciones"></oefa-icon-button>
+                <oefa-icon-button variant="default" size="md" title="Buscar" ariaLabel="Buscar">
+                  <oefa-icon name="search" size="md" />
                 </oefa-icon-button>
-                <oefa-icon-button variant="ghost" title="Copiar" ariaLabel="Copiar">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                  </svg>
+                <oefa-icon-button variant="ghost" size="lg" title="Copiar" ariaLabel="Copiar">
+                  <oefa-icon name="copy" size="lg" />
+                </oefa-icon-button>
+                <oefa-icon-button variant="default" size="md" [disabled]="true" title="Deshabilitado">
+                  <oefa-icon name="edit" size="md" />
                 </oefa-icon-button>
               </div>
               <div class="info-col">
-                <span class="class-code">&lt;oefa-icon-button variant="close|kebab|default|ghost"&gt;</span>
+                <span class="class-code">&lt;oefa-icon-button variant="close|kebab|default|ghost" size="sm|md|lg"&gt;</span>
                 <strong>Botones de Ícono Accesibles</strong>
-                <p>Incorporan <code>ariaLabel</code> obligatorio para lectores de pantalla y soporte de eventos de click.</p>
+                <p><code>close</code> y <code>kebab</code> renderizan su <code>&lt;oefa-icon&gt;</code> automáticamente; <code>default</code> y <code>ghost</code> proyectan un <code>&lt;oefa-icon&gt;</code> interno. Usan <code>ariaLabel</code> (o <code>title</code> como respaldo) para <code>aria-label</code> y emiten <code>(clicked)</code>.</p>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección 5: Guía Rápida de Implementación -->
+      <div class="card ds-card">
+        <div class="card-header">
+          <h3>5. Cómo Implementarlos en tu Componente</h3>
+          <span class="text-muted">Importación standalone, eventos, formularios y navegación integrada.</span>
+        </div>
+        <div class="card-body">
+          <div class="code-examples-grid">
+            <div class="code-col">
+              <strong>1. Importación Standalone (.ts)</strong>
+              <pre class="code-block">import &#123;
+  OefaButtonComponent,
+  OefaIconButtonComponent,
+  OefaIconComponent
+&#125; from '../../shared';
+
+&#64;Component(&#123;
+  standalone: true,
+  imports: [
+    OefaButtonComponent,
+    OefaIconButtonComponent,
+    OefaIconComponent
+  ]
+&#125;)</pre>
+            </div>
+
+            <div class="code-col">
+              <strong>2. Eventos, Submit y RouterLink (.html)</strong>
+              <pre class="code-block">&lt;!-- Acción con evento (clicked) --&gt;
+&lt;oefa-button variant="primary" icon="plus" (clicked)="crear()"&gt;
+  Nuevo Registro
+&lt;/oefa-button&gt;
+
+&lt;!-- Submit de formulario con loading --&gt;
+&lt;oefa-button type="submit" [loading]="guardando()"&gt;
+  Guardar
+&lt;/oefa-button&gt;
+
+&lt;!-- Navegación integrada --&gt;
+&lt;oefa-button variant="ghost" icon="search"
+  routerLink="/catalogo" [queryParams]="&#123; tab: 'all' &#125;"&gt;
+  Explorar
+&lt;/oefa-button&gt;</pre>
+            </div>
+
+            <div class="code-col">
+              <strong>3. Botón de Ícono Puro (.html)</strong>
+              <pre class="code-block">&lt;!-- Con ícono automático (close / kebab) --&gt;
+&lt;oefa-icon-button variant="close" size="sm"
+  title="Cerrar panel" (clicked)="cerrar()" /&gt;
+
+&lt;!-- Con &lt;oefa-icon&gt; proyectado --&gt;
+&lt;oefa-icon-button variant="ghost" size="md"
+  title="Copiar" ariaLabel="Copiar código" (clicked)="copiar()"&gt;
+  &lt;oefa-icon name="copy" size="md" /&gt;
+&lt;/oefa-icon-button&gt;</pre>
             </div>
           </div>
         </div>
@@ -187,6 +257,10 @@ import { OefaPageLayoutComponent } from '../../shared/components/page-layout/pag
     .class-code { font-family: var(--oefa-font-mono, monospace); font-size: 0.8125rem; color: var(--oefa-primary-root); font-weight: 700; }
     .info-col strong { font-size: 0.9375rem; color: var(--oefa-text-primary); }
     .info-col p { margin: 0; font-size: 0.8125rem; color: var(--oefa-text-secondary); line-height: 1.4; }
+
+    .code-examples-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .code-col strong { display: block; font-size: 0.8125rem; margin-bottom: 6px; color: var(--oefa-text-primary); }
+    .code-block { background: var(--oefa-surface-app); color: var(--oefa-text-primary); border: 1px solid var(--oefa-border-color); padding: 12px 14px; border-radius: 8px; font-family: var(--oefa-font-mono, monospace); font-size: 0.75rem; line-height: 1.45; overflow-x: auto; margin: 0; }
   `]
 })
 export class DesignSystemButtonsComponent { }

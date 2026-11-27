@@ -14,39 +14,81 @@
 
 .oefa-spinner-container.fullscreen {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background-color: var(--oefa-surface-backdrop, rgba(255, 255, 255, 0.85));
   backdrop-filter: blur(3px);
   z-index: 9999;
 }
 
-.spinner-circle {
+progress.spinner-circle {
+  --size: 36px;
+  --thickness: 3.5px;
+
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
   border-radius: 50%;
   border-style: solid;
+  border-width: var(--thickness);
   border-color: var(--oefa-border-color, #e2e8f0);
-  border-top-color: var(--oefa-primary-root, #144AA7);
-  animation: oefa-spin 0.8s linear infinite;
+  border-top-color: var(--oefa-primary-root, #144aa7);
+  animation: oefa-spinner-rotate 0.8s linear infinite;
+
+  &::-webkit-progress-inner-element {
+    display: none;
+    background: none;
+  }
+
+  &::-webkit-progress-bar {
+    display: none;
+    background: none;
+  }
+
+  &::-webkit-progress-value {
+    display: none;
+    background: none;
+  }
+
+  &::-moz-progress-bar {
+    display: none;
+    background: none;
+  }
+
+  &::slider-fill {
+    display: none;
+    background: none;
+  }
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    border-color: Canvas;
+    border-top-color: CanvasText;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 6s;
+  }
 }
 
 .spinner-sm {
-  width: 20px;
-  height: 20px;
-  border-width: 2.5px;
+  --size: 20px;
+  --thickness: 2.5px;
 }
 
 .spinner-md {
-  width: 36px;
-  height: 36px;
-  border-width: 3.5px;
+  --size: 36px;
+  --thickness: 3.5px;
 }
 
 .spinner-lg {
-  width: 48px;
-  height: 48px;
-  border-width: 4px;
+  --size: 48px;
+  --thickness: 4px;
 }
 
 .spinner-message {
@@ -56,19 +98,8 @@
   font-family: var(--oefa-font-body, inherit);
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
-}
-
-@keyframes oefa-spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+@keyframes oefa-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
 }

@@ -147,11 +147,12 @@
   &.active {
     background-color: var(--oefa-primary-container);
     border-color: transparent;
-    color: var(--oefa-primary-root);
+    color: var(--oefa-primary-on-container);
 
     .icon-container {
       background-color: var(--oefa-primary-container-hc);
       border-radius: var(--oefa-radius-sm);
+      color: var(--oefa-primary-on-container);
     }
 
     .item-label {
@@ -169,6 +170,17 @@
         color: var(--oefa-primary-on-container);
       }
     }
+  }
+}
+
+/* Modo Oscuro: Contraste optimizado para iconos seleccionados en el Rail */
+:host-context([data-theme="dark"]) .rail-item.active,
+:host-context(.dark-theme) .rail-item.active {
+  color: var(--oefa-primary-on-container);
+
+  .icon-container {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--oefa-primary-on-container);
   }
 }
 

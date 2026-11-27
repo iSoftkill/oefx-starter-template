@@ -1,21 +1,15 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OefaInfoTooltipComponent } from '../../shared/components/info-tooltip/info-tooltip.component';
+import { OefaPageLayoutComponent } from '../../shared';
 
 @Component({
   selector: 'app-design-system-tooltips',
   standalone: true,
-  imports: [CommonModule, OefaInfoTooltipComponent],
+  imports: [CommonModule, OefaInfoTooltipComponent, OefaPageLayoutComponent],
   template: `
+  <oefa-page-layout title="Tooltips de Información (Átomos)" subtitle="Microcomponente institucional independiente &lt;oefa-info-tooltip&gt; para ayuda contextual flotante con posicionamiento dinámico y anti-recorte." [fit]="false">
     <div class="ds-container">
-      <div class="ds-header">
-        <div>
-          <h2>💡 Tooltips de Información (Átomos)</h2>
-          <p class="subtitle">Microcomponente institucional independiente &lt;oefa-info-tooltip&gt; para ayuda contextual flotante con posicionamiento dinámico y anti-recorte.</p>
-        </div>
-        <span class="ds-badge">ÁTOMO</span>
-      </div>
-
       <!-- Tarjeta 1: Posicionamiento y Auto-flip -->
       <div class="card ds-card">
         <div class="card-header">
@@ -88,11 +82,11 @@ import { OefaInfoTooltipComponent } from '../../shared/components/info-tooltip/i
         </div>
       </div>
 
-      <!-- Tarjeta 3: Render Flotante Anti-recorte (Portal al Body) -->
+      <!-- Tarjeta 3: Render Flotante Anti-recorte (Top Layer Nativo) -->
       <div class="card ds-card">
         <div class="card-header">
-          <h3>3. Comportamiento Anti-recorte (Portal al Body)</h3>
-          <span class="text-muted">El tooltip se monta en el <code>document.body</code>, evitando quedar atrapado o cortado dentro de contenedores con <code>overflow: hidden</code>, <code>overflow: auto</code> o tablas con scroll.</span>
+          <h3>3. Comportamiento Anti-recorte (Top Layer Nativo — Popover API)</h3>
+          <span class="text-muted">El tooltip se promueve al <code>top layer</code> nativo del navegador (<code>popover="hint"</code> / <code>"auto"</code>) y se posiciona mediante CSS Anchor Positioning (con respaldo automático), evitando quedar atrapado dentro de contenedores con <code>overflow: hidden</code>, <code>overflow: auto</code> o tablas con scroll.</span>
         </div>
         <div class="card-body">
           <div class="overflow-simulation-container">
@@ -100,7 +94,7 @@ import { OefaInfoTooltipComponent } from '../../shared/components/info-tooltip/i
               <p class="text-muted mb-2">Contenedor con <code>overflow: hidden</code> y dimensiones fijas reducidas:</p>
               <div class="sample-target">
                 <span class="badge-test">Elemento encerrado</span>
-                <oefa-info-tooltip text="¡Este tooltip flota sobre el body y jamás se corta por contenedores con scroll o overflow!" position="top"></oefa-info-tooltip>
+                <oefa-info-tooltip text="¡Este tooltip flota en el Top Layer nativo y jamás se corta por contenedores con scroll o overflow!" position="top"></oefa-info-tooltip>
               </div>
             </div>
           </div>
@@ -111,9 +105,15 @@ import { OefaInfoTooltipComponent } from '../../shared/components/info-tooltip/i
       <div class="card ds-card">
         <div class="card-header">
           <h3>4. Especificación de Uso y API</h3>
-          <span class="text-muted">Soporte completo WAI-ARIA, navegación por teclado (<code>Focus</code>, <code>Enter</code>, <code>Escape</code>) y retardo de activación anti-parpadeo (120ms).</span>
+          <span class="text-muted">Patrón <em>toggletip</em> accesible (<code>&lt;button&gt;</code> + <code>aria-expanded</code> + <code>role="tooltip"</code>), soporte táctil (clic/tap), teclado (<code>Focus</code>, <code>Enter</code>, <code>Escape</code>), cumplimiento WCAG 1.4.13 (<em>Hoverable</em>) y soporte opcional de contenido proyectado.</span>
         </div>
         <div class="card-body">
+          <div class="sample-target mb-3">
+            <span>Ejemplo con contenido enriquecido (<code>ng-content</code>):</span>
+            <oefa-info-tooltip position="right" ariaLabel="Detalles de formato">
+              <strong>Formato permitido:</strong> PDF o XML firmado (máx. 10 MB).
+            </oefa-info-tooltip>
+          </div>
           <pre class="code-block">&lt;!-- Consumo básico --&gt;
 &lt;oefa-info-tooltip text="Mensaje de ayuda contextual"&gt;&lt;/oefa-info-tooltip&gt;
 
@@ -123,10 +123,16 @@ import { OefaInfoTooltipComponent } from '../../shared/components/info-tooltip/i
   position="right"
   size="md"
   ariaLabel="Ayuda sobre expediente"&gt;
+&lt;/oefa-info-tooltip&gt;
+
+&lt;!-- Con contenido enriquecido opcional (ng-content) --&gt;
+&lt;oefa-info-tooltip position="top" ariaLabel="Detalles de formato"&gt;
+  &lt;strong&gt;Formato:&lt;/strong&gt; PDF o XML firmado.
 &lt;/oefa-info-tooltip&gt;</pre>
         </div>
       </div>
     </div>
+</oefa-page-layout>
   `,
   styles: [`
     .ds-container { display: flex; flex-direction: column; gap: 24px; }
@@ -214,4 +220,4 @@ import { OefaInfoTooltipComponent } from '../../shared/components/info-tooltip/i
     }
   `]
 })
-export class DesignSystemTooltipsComponent {}
+export class DesignSystemTooltipsComponent { }

@@ -44,6 +44,13 @@
 
   &.shape-filter {
     border-radius: var(--oefa-radius-full, 9999px);
+
+    &.active {
+      background-color: var(--oefa-primary-root);
+      border-color: var(--oefa-primary-root);
+      color: var(--oefa-primary-on, #ffffff);
+      font-weight: 600;
+    }
   }
 
   // Interactividad (chips accionables o de filtro)
@@ -285,7 +292,7 @@
 
     &.active {
       background-color: var(--oefa-text-primary);
-      color: #ffffff;
+      color: var(--oefa-surface-card, var(--oefa-surface-app, #ffffff));
       border-color: var(--oefa-text-primary);
       font-weight: 600;
     }

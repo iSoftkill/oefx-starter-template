@@ -20,19 +20,10 @@ $oefa-spacing-2xl: 32px;
 $oefa-spacing-3xl: 48px;
 
 :root {
-  /* Header & Navigation Shell Component Tokens */
+  /* Header & Navigation Shell Layout Tokens */
   --oefa-header-height: 64px;
-  --oefa-header-padding-x: 20px;
-  --oefa-header-padding-x-mobile: 12px;
-  --oefa-header-logo-height: 36px;
-  --oefa-header-logo-height-mobile: 30px;
   --oefa-rail-width: 80px;
   --oefa-submenu-width: 260px;
-
-  /* Filter Sidebar Tokens */
-  --oefa-filter-sidebar-width: 280px;
-  --oefa-filter-sidebar-top: 0;
-  --oefa-filter-sidebar-max-height: calc(100vh - var(--oefa-header-height, 64px) - 186px);
 
   /* Color Tokens OEFA (Primary, Secondary, Tertiary, Success, Error, Neutral) */
   --oefa-primary-root: #144AA7;
@@ -231,14 +222,22 @@ $oefa-spacing-3xl: 48px;
   --oefa-letter-spacing-uppercase: 0.04em;
 
   /* Typography Scale Tokens (WCAG 1.4.4) */
-  --oefa-font-size-h1: 2.25rem;    /* 36px */
-  --oefa-font-size-h2: 1.875rem;   /* 30px */
-  --oefa-font-size-h3: 1.5rem;     /* 24px */
-  --oefa-font-size-h4: 1.25rem;    /* 20px - Card Titles */
-  --oefa-font-size-body: 1rem;     /* 16px */
-  --oefa-font-size-sm: 0.875rem;   /* 14px */
-  --oefa-font-size-xs: 0.75rem;    /* 12px */
-  --oefa-font-size-2xs: 0.6875rem; /* 11px */
+  --oefa-font-size-h1: 2.25rem;
+  /* 36px */
+  --oefa-font-size-h2: 1.875rem;
+  /* 30px */
+  --oefa-font-size-h3: 1.5rem;
+  /* 24px */
+  --oefa-font-size-h4: 1.25rem;
+  /* 20px - Card Titles */
+  --oefa-font-size-body: 1rem;
+  /* 16px */
+  --oefa-font-size-sm: 0.875rem;
+  /* 14px */
+  --oefa-font-size-xs: 0.75rem;
+  /* 12px */
+  --oefa-font-size-2xs: 0.6875rem;
+  /* 11px */
 
   --oefa-line-height-h1: 2.5rem;
   --oefa-line-height-h2: 2.25rem;
@@ -475,28 +474,25 @@ h4 {
 }
 
 h1 {
-  font-size: 2.25rem;
-  line-height: 2.5rem;
+  font-size: var(--oefa-font-size-h1);
+  line-height: var(--oefa-line-height-h1);
 }
 
 h2 {
-  font-size: 1.875rem;
-  line-height: 2.25rem;
+  font-size: var(--oefa-font-size-h2);
+  line-height: var(--oefa-line-height-h2);
 }
 
 h3 {
-  font-size: 1.5rem;
-  line-height: 2rem;
+  font-size: var(--oefa-font-size-h3);
+  line-height: var(--oefa-line-height-h3);
 }
 
 h4 {
-  font-size: 1.25rem;
-  line-height: 1.75rem;
+  font-size: var(--oefa-font-size-h4);
+  line-height: var(--oefa-line-height-h4);
 }
 
-/* ==========================================================================
-   OEFA STATUS BADGES — 6 ESTADOS UNIVERSALES (WCAG 2.2 AA CON RELACIÓN > 4.5:1)
-   ========================================================================== */
 /* Custom Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
@@ -518,860 +514,14 @@ h4 {
 
 /* WCAG 2.2 Accessible Labels & Subtitles */
 .meta-label {
-  color: var(--oefa-text-secondary) !important;
-  font-weight: 600 !important;
+  color: var(--oefa-text-secondary);
+  font-weight: 600;
 }
 
 .text-muted,
 .sub-info,
 .help-expand-hint {
-  color: var(--oefa-text-muted) !important;
-}
-
-/* ==========================================================================
-   OEFA DESIGN TOKENS — BUTTONS & INTERACTIVE ACTIONS
-   ========================================================================== */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 9px 18px;
-  border: 1px solid transparent;
-  border-radius: var(--oefa-radius-md);
-  font-family: var(--oefa-font-body);
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.25rem;
-  cursor: pointer;
-  transition: background-color var(--oefa-duration-short) var(--oefa-ease-standard),
-    border-color var(--oefa-duration-short) var(--oefa-ease-standard),
-    color var(--oefa-duration-short) var(--oefa-ease-standard),
-    box-shadow var(--oefa-duration-short) var(--oefa-ease-standard),
-    transform var(--oefa-duration-short-1) var(--oefa-ease-standard);
-  user-select: none;
-  text-decoration: none;
-
-  &:active:not(:disabled) {
-    transform: scale(0.98);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--oefa-focus-ring);
-    outline-offset: 2px;
-  }
-
-  &:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-    box-shadow: none !important;
-    transform: none !important;
-  }
-}
-
-/* Button Sizing Variants */
-.btn-sm {
-  padding: 6px 14px;
-  font-size: 0.8125rem;
-  line-height: 1.125rem;
-  border-radius: var(--oefa-radius-sm);
-  gap: 6px;
-}
-
-.btn-xs {
-  padding: 4px 10px;
-  font-size: 0.75rem;
-  line-height: 1rem;
-  border-radius: var(--oefa-radius-sm);
-  gap: 4px;
-}
-
-.btn-lg {
-  padding: 12px 24px;
-  font-size: 1rem;
-  line-height: 1.5rem;
-  border-radius: var(--oefa-radius-md);
-  gap: 10px;
-}
-
-/* Primary Button (Blue OEFA) */
-.btn-primary {
-  background-color: var(--oefa-primary-root);
-  color: var(--oefa-primary-on);
-  box-shadow: 0 2px 6px rgba(20, 74, 167, 0.25);
-
-  &:hover:not(:disabled) {
-    filter: brightness(0.92);
-    box-shadow: 0 4px 12px rgba(20, 74, 167, 0.35);
-  }
-
-  &:active:not(:disabled) {
-    transform: translateY(1px);
-    box-shadow: 0 1px 3px rgba(20, 74, 167, 0.2);
-  }
-}
-
-/* Secondary Button (Border / Surface Neutral) */
-.btn-secondary {
-  background-color: var(--oefa-surface-card);
-  color: var(--oefa-text-primary);
-  border-color: var(--oefa-border-color);
-  box-shadow: var(--oefa-shadow-sm);
-
-  &:hover:not(:disabled) {
-    background-color: var(--oefa-surface-subtle);
-    border-color: var(--oefa-primary-root);
-    color: var(--oefa-primary-root);
-  }
-
-  &:active:not(:disabled) {
-    background-color: var(--oefa-surface-muted);
-  }
-}
-
-/* Excel Export Button (Success Green Accent) */
-.btn-excel {
-  background-color: var(--oefa-btn-excel-bg, #107C41);
-  color: #FFFFFF;
-  box-shadow: 0 2px 6px rgba(16, 124, 65, 0.25);
-
-  &:hover:not(:disabled) {
-    filter: brightness(0.9);
-    box-shadow: 0 4px 12px rgba(16, 124, 65, 0.35);
-  }
-}
-
-/* Danger / Destructive Button (Error Red Accent) */
-.btn-danger {
-  background-color: var(--oefa-error-root);
-  color: var(--oefa-error-on);
-  box-shadow: 0 2px 6px rgba(229, 26, 47, 0.25);
-
-  &:hover:not(:disabled) {
-    filter: brightness(0.9);
-    box-shadow: 0 4px 12px rgba(229, 26, 47, 0.35);
-  }
-
-  &:active:not(:disabled) {
-    transform: translateY(1px);
-    box-shadow: 0 1px 3px rgba(229, 26, 47, 0.2);
-  }
-}
-
-/* Ghost Button (Transparent with Hover) */
-.btn-ghost {
-  background-color: transparent;
-  color: var(--oefa-text-secondary);
-  border-color: transparent;
-
-  &:hover:not(:disabled) {
-    background-color: var(--oefa-surface-muted);
-    color: var(--oefa-text-primary);
-  }
-}
-
-/* Clear Filters Button */
-.btn-clear-filters {
-  background: var(--oefa-surface-muted);
-  border: 1px solid var(--oefa-border-color);
-  color: var(--oefa-text-secondary);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: var(--oefa-radius-sm);
-  cursor: pointer;
-  transition: all 0.15s ease;
-
-  &:hover {
-    background: var(--oefa-border-color);
-    color: var(--oefa-error-root);
-  }
-}
-
-/* Toggle Filters Button */
-.btn-toggle-filters {
-  background-color: var(--oefa-surface-card);
-  border: 1px solid var(--oefa-border-color);
-  color: var(--oefa-text-primary);
-  padding: 6px 12px;
-  border-radius: var(--oefa-radius-sm);
-  font-family: var(--oefa-font-body);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  position: relative;
-  transition: all 0.15s ease-in-out;
-
-  &:hover {
-    border-color: var(--oefa-primary-root);
-    color: var(--oefa-primary-root);
-    background-color: var(--oefa-surface-subtle);
-  }
-
-  &.active {
-    background-color: var(--oefa-primary-container);
-    color: var(--oefa-primary-root);
-    border-color: var(--oefa-primary-root);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--oefa-focus-ring);
-    outline-offset: 1px;
-  }
-}
-
-.badge-filter-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--oefa-primary-root);
-  position: absolute;
-  top: 4px;
-  right: 4px;
-}
-
-/* Segmented Switch & View Mode Switcher */
-.segmented-switch,
-.view-switch-group {
-  display: inline-flex;
-  align-items: center;
-  background-color: var(--oefa-surface-muted);
-  border: 1px solid var(--oefa-border-color);
-  padding: 3px;
-  border-radius: var(--oefa-radius-md);
-  gap: 2px;
-  box-sizing: border-box;
-
-  &.full-width {
-    width: 100%;
-    display: flex;
-  }
-}
-
-.switch-btn,
-.switch-mode-btn {
-  background: transparent;
-  border: none;
-  padding: 6px 14px;
-  border-radius: var(--oefa-radius-sm);
-  font-family: var(--oefa-font-body);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--oefa-text-secondary);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color var(--oefa-duration-short) var(--oefa-ease-standard),
-    color var(--oefa-duration-short) var(--oefa-ease-standard),
-    box-shadow var(--oefa-duration-short) var(--oefa-ease-standard),
-    transform var(--oefa-duration-short-1) var(--oefa-ease-standard);
-  outline: none;
-
-  &:active:not(:disabled) {
-    transform: scale(0.97);
-  }
-
-  &:hover:not(.active) {
-    color: var(--oefa-text-primary);
-    background-color: var(--oefa-surface-subtle);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--oefa-focus-ring);
-    outline-offset: 1px;
-  }
-
-  &.active {
-    background-color: var(--oefa-primary-root);
-    color: var(--oefa-primary-on);
-    box-shadow: var(--oefa-shadow-sm);
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-}
-
-.view-switch-group {
-  .switch-mode-text {
-    display: inline;
-  }
-
-  @media (max-width: 768px) {
-    .switch-mode-text {
-      display: none;
-    }
-
-    .switch-mode-btn {
-      padding: 7px 9px;
-      min-width: 36px;
-      height: 36px;
-      justify-content: center;
-    }
-  }
-}
-
-/* ── Header Actions & Responsive Kebab Menu Pattern ──────────────────────── */
-.header-actions-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-left: auto;
-
-  @media (max-width: 768px) {
-    width: 100%;
-    justify-content: flex-end;
-  }
-}
-
-.kebab-menu-container {
-  display: none;
-  position: relative;
-
-  @media (max-width: 768px) {
-    display: inline-block;
-  }
-}
-
-.btn-kebab {
-  width: 36px;
-  height: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--oefa-surface-card);
-  border: 1px solid var(--oefa-border-color);
-  border-radius: var(--oefa-radius-md);
-  color: var(--oefa-text-secondary);
-  cursor: pointer;
-  transition: all 0.15s ease;
-
-  &:hover {
-    color: var(--oefa-text-primary);
-    background-color: var(--oefa-surface-subtle);
-    border-color: var(--oefa-border-strong, #ccc);
-  }
-
-  &.active {
-    background-color: var(--oefa-surface-subtle);
-    color: var(--oefa-primary-root);
-    border-color: var(--oefa-primary-root);
-  }
-}
-
-.kebab-dropdown-menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  left: auto;
-  min-width: 250px;
-  max-width: calc(100vw - 48px);
-  z-index: 1050;
-}
-
-/* Advanced Filters Panel */
-.advanced-filters-panel {
-  margin-top: 14px;
-  background-color: var(--oefa-surface-subtle);
-  border: 1px solid var(--oefa-border-color);
-  border-radius: var(--oefa-radius-md);
-  padding: 16px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-/* ══════════════════════════════════════════════════════════════
-   GLOBAL TOAST COMPONENT — <oefa-toast> + ToastService
-   OEFA Design System Standard (WCAG 2.2 — role=alert/status)
-   ══════════════════════════════════════════════════════════════ */
-
-/* Contenedor de la región de toasts */
-.oefa-toast-region,
-.oefa-toast-container {
-  position: fixed;
-  top: 24px;
-  bottom: auto;
-  right: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  z-index: 2000;
-  pointer-events: none;
-
-  .oefa-toast-item {
-    pointer-events: auto;
-    min-width: 320px;
-    max-width: 440px;
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 14px 16px;
-    background: var(--oefa-surface-card);
-    border-radius: var(--oefa-radius-md);
-    border: 1px solid var(--oefa-border-color);
-    box-shadow: var(--oefa-shadow-flyout);
-    font-family: var(--oefa-font-body);
-    font-size: 0.875rem;
-    color: var(--oefa-text-primary);
-    animation: oefa-toast-in 0.25s ease;
-
-    /* Variantes semánticas — marco uniforme de alto contraste */
-    &.toast-success {
-      border-color: var(--oefa-success-container-hc);
-    }
-
-    &.toast-info {
-      border-color: var(--oefa-primary-container-hc);
-    }
-
-    &.toast-warning {
-      border-color: var(--oefa-tertiary-container-hc);
-    }
-
-    &.toast-error {
-      border-color: var(--oefa-error-container-hc);
-    }
-
-    .toast-icon {
-      flex-shrink: 0;
-      width: 20px;
-      height: 20px;
-      font-size: 1.1rem;
-      line-height: 1;
-    }
-
-    &.toast-success .toast-icon {
-      color: var(--oefa-success-root);
-    }
-
-    &.toast-info .toast-icon {
-      color: var(--oefa-primary-root);
-    }
-
-    &.toast-warning .toast-icon {
-      color: var(--oefa-warning-root);
-    }
-
-    &.toast-error .toast-icon {
-      color: var(--oefa-error-root);
-    }
-
-    .toast-body {
-      flex: 1;
-      min-width: 0;
-
-      .toast-title {
-        font-weight: 700;
-        font-size: 0.875rem;
-        margin-bottom: 2px;
-        color: var(--oefa-text-primary);
-      }
-
-      .toast-message {
-        font-size: 0.8125rem;
-        color: var(--oefa-text-secondary);
-        line-height: 1.4;
-      }
-    }
-
-    .toast-close {
-      flex-shrink: 0;
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: var(--oefa-text-muted);
-      padding: 2px;
-      border-radius: var(--oefa-radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: color 0.15s;
-
-      &:hover {
-        color: var(--oefa-text-primary);
-      }
-
-      &:focus-visible {
-        outline: 2px solid var(--oefa-primary-root);
-        outline-offset: 2px;
-      }
-    }
-  }
-
-  /* Animación de salida */
-  .oefa-toast-item.toast-leaving {
-    animation: oefa-toast-out 0.2s ease forwards;
-  }
-}
-
-@keyframes oefa-toast-in {
-  from {
-    transform: translateY(-16px);
-    opacity: 0;
-  }
-
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes oefa-toast-out {
-  from {
-    transform: translateY(0);
-    opacity: 1;
-  }
-
-  to {
-    transform: translateY(8px);
-    opacity: 0;
-  }
-}
-
-/* Quick Action Floating '+' Button (Rail Sidebar) */
-.btn-quick-add {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--oefa-radius-full);
-  background-color: var(--oefa-primary-root);
-  color: var(--oefa-primary-on);
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 4px 10px rgba(20, 74, 167, 0.3);
-  transition: transform 0.2s ease, background-color 0.2s ease;
-
-  &:hover {
-    transform: scale(1.08);
-    filter: brightness(0.92);
-  }
-
-  &:active {
-    transform: scale(0.96);
-  }
-}
-
-/* TextButton Hyperlink for Order Cells in Matrix */
-.btn-order-link {
-  display: flex;
-  flex-direction: column;
-  padding: 6px 10px;
-  border: 1px solid var(--oefa-primary-container-hc);
-  border-radius: var(--oefa-radius-sm);
-  background-color: var(--oefa-primary-container);
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  width: 100%;
-
-  &:hover {
-    background-color: var(--oefa-primary-container-hc);
-    border-color: var(--oefa-primary-root);
-    box-shadow: 0 2px 6px rgba(20, 74, 167, 0.15);
-  }
-
-  .order-code {
-    color: var(--oefa-primary-root);
-    font-size: 0.875rem;
-    font-weight: 700;
-  }
-
-  .sub-info {
-    font-size: 0.75rem;
-    color: var(--oefa-text-secondary);
-    margin-top: 2px;
-  }
-
-  .link-hint {
-    font-size: 0.6875rem;
-    color: var(--oefa-primary-root);
-    font-weight: 600;
-    margin-top: 4px;
-  }
-}
-
-/* Micro Tree Actions (Edit ✏️ / Delete 🗑️) */
-.btn-tree-action {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--oefa-radius-sm);
-  border: 1px solid var(--oefa-border-color);
-  background: var(--oefa-surface-card);
-  color: var(--oefa-text-secondary);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.15s ease;
-
-  &:hover:not(:disabled) {
-    background: var(--oefa-surface-subtle);
-    color: var(--oefa-primary-root);
-    border-color: var(--oefa-primary-container-hc);
-  }
-
-  &.danger:hover:not(:disabled) {
-    background: var(--oefa-error-container);
-    color: var(--oefa-error-root);
-    border-color: #FECDD3;
-  }
-
-  &:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-}
-
-/* ==========================================================================
-   OEFA DESIGN TOKENS — BADGES & CHIPS
-   ========================================================================== */
-.project-badge {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: var(--oefa-radius-full);
-  letter-spacing: 0.02em;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-}
-
-.badge-proyecto {
-  background-color: var(--oefa-primary-container);
-  color: var(--oefa-primary-on-container);
-  border: 1px solid var(--oefa-primary-container-hc);
-}
-
-.badge-mantenimiento {
-  background-color: var(--oefa-success-container);
-  color: var(--oefa-success-on-container);
-  border: 1px solid var(--oefa-success-container-hc);
-}
-
-.siged-chip {
-  font-family: monospace;
-  font-size: 0.75rem;
-  background: var(--oefa-surface-muted);
-  color: var(--oefa-text-secondary);
-  padding: 3px 8px;
-  border-radius: var(--oefa-radius-sm);
-  border: 1px solid var(--oefa-border-color);
-}
-
-.area-chip {
-  background: var(--oefa-primary-container);
-  color: var(--oefa-primary-on-container);
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: var(--oefa-radius-sm);
-}
-
-.del-num-badge {
-  font-size: 0.6875rem;
-  background: var(--oefa-surface-muted);
-  color: var(--oefa-text-secondary);
-  padding: 3px 8px;
-  border-radius: var(--oefa-radius-sm);
-  font-weight: 700;
-}
-
-/* ==========================================================================
-   OEFA DESIGN TOKENS — TABLES & CARDS
-   ========================================================================== */
-.card {
-  background: var(--oefa-surface-card);
-  border: 1px solid var(--oefa-border-color);
-  border-radius: var(--oefa-radius-lg);
-  box-shadow: var(--oefa-shadow-sm);
-}
-
-.data-table,
-.excel-data-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: 0.875rem;
-
-  thead th {
-    background-color: var(--oefa-surface-subtle);
-    color: var(--oefa-text-secondary);
-    font-family: var(--oefa-font-display);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 12px 14px;
-    border-bottom: 1.5px solid var(--oefa-border-color);
-    text-align: left;
-    white-space: nowrap;
-  }
-
-  tbody td {
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--oefa-border-color);
-    color: var(--oefa-text-primary);
-    vertical-align: middle;
-  }
-
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  tbody tr:hover td {
-    background-color: var(--oefa-surface-subtle);
-  }
-}
-
-.excel-data-table {
-  thead th {
-    background-color: var(--oefa-surface-muted);
-    border-bottom: 2px solid var(--oefa-border-color);
-  }
-
-  tbody td {
-    padding: 10px 12px;
-  }
-
-  .grouped-order-cell {
-    background-color: var(--oefa-surface-subtle);
-    border-right: 2px solid var(--oefa-border-color);
-    vertical-align: top;
-    padding: 8px;
-  }
-}
-
-/* ══════════════════════════════════════════════════════════════
-   GLOBAL OEFA-TABLE COMPONENT — <oefa-table>
-   OEFA Design System Standard (WCAG 2.2 — aria-sort)
-   ══════════════════════════════════════════════════════════════ */
-
-.oefa-table-wrapper {
-  width: 100%;
-  overflow-x: auto;
-
-  &.oefa-table-scroll {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    border: 1px solid var(--oefa-border-color);
-    border-radius: var(--oefa-radius-md);
-  }
-}
-
-/* Regla global para vistas dentro del espacio de trabajo OEFA */
-.workspace-card {
-  > router-outlet {
-    display: none !important;
-  }
-
-  > *:not(router-outlet) {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-height: 0;
-    height: 100%;
-    width: 100%;
-  }
-}
-
-.oefa-table-wrapper {
-
-  table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    font-size: 0.875rem;
-    font-family: var(--oefa-font-body);
-  }
-
-  thead.sticky-th th,
-  thead th.sticky-th {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background-color: var(--oefa-surface-subtle);
-    box-shadow: 0 1px 0 var(--oefa-border-color);
-  }
-
-  thead th {
-    background-color: var(--oefa-surface-subtle);
-    color: var(--oefa-text-secondary);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 12px 16px;
-    border-bottom: 2px solid var(--oefa-border-color);
-    text-align: left;
-    white-space: nowrap;
-    user-select: none;
-
-    &.sortable {
-      cursor: pointer;
-
-      &:hover {
-        color: var(--oefa-primary-root);
-      }
-    }
-
-    /* Indicador de ordenamiento activo */
-    &[aria-sort="ascending"] .sort-indicator::after {
-      content: ' ↑';
-      color: var(--oefa-primary-root);
-    }
-
-    &[aria-sort="descending"] .sort-indicator::after {
-      content: ' ↓';
-      color: var(--oefa-primary-root);
-    }
-
-    &[aria-sort="none"] .sort-indicator::after {
-      content: ' ⇅';
-      color: var(--oefa-text-muted);
-    }
-  }
-
-  tbody td {
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--oefa-border-color);
-    color: var(--oefa-text-primary);
-    vertical-align: middle;
-  }
-
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  tbody tr.row-clickable {
-    cursor: pointer;
-
-    &:hover td {
-      background-color: var(--oefa-surface-subtle);
-    }
-
-    &:focus-within td {
-      outline: 2px solid var(--oefa-primary-root);
-      outline-offset: -2px;
-    }
-  }
-
-  /* Alineaciones de columna */
-  .col-right {
-    text-align: right;
-  }
-
-  .col-center {
-    text-align: center;
-  }
+  color: var(--oefa-text-muted);
 }
 
 /* ==========================================================================
@@ -1381,410 +531,6 @@ h4 {
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-/* ══════════════════════════════════════════════════════════════
-   GLOBAL FORM FIELD WCAG 2.2 — Campo con ícono + estados
-   Patrón estándar: login, perfil, formularios institucionales
-   design-tokens.json > forms.formField
-   ══════════════════════════════════════════════════════════════ */
-
-/**
- * .oefa-form-field — Contenedor input con ícono lateral
- * Uso: <div class="oefa-form-field [has-error]"> <svg/> <input/> [<button.password-toggle/>] </div>
- */
-.oefa-form-field {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  box-sizing: border-box;
-  background-color: var(--oefa-surface-input);
-  border: 1px solid var(--oefa-border-color);
-  border-radius: var(--oefa-radius-sm);
-  padding: 0 12px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-
-  &:focus-within {
-    border-color: var(--oefa-primary-root);
-    box-shadow: 0 0 0 3px var(--oefa-focus-glow);
-  }
-
-  &.has-error {
-    border-color: var(--oefa-error-root);
-
-    &:focus-within {
-      border-color: var(--oefa-error-root);
-      box-shadow: 0 0 0 3px rgba(229, 26, 47, 0.25);
-    }
-  }
-
-  .field-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--oefa-text-muted);
-    flex-shrink: 0;
-  }
-
-  .field-input {
-    flex: 1;
-    height: 100%;
-    border: none;
-    background: transparent;
-    outline: none;
-    font-family: var(--oefa-font-body);
-    font-size: 0.875rem;
-    color: var(--oefa-text-primary);
-
-    &::placeholder {
-      color: var(--oefa-text-muted);
-    }
-  }
-}
-
-/**
- * .password-toggle — Botón ver/ocultar contraseña
- * WCAG 2.2: SC 3.3.8 Accessible Authentication | SC 2.5.8 Target Size Min (24x24px)
- * Atributos requeridos: type="button", aria-label, aria-pressed
- */
-.password-toggle {
-  background: transparent;
-  border: none;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  color: var(--oefa-text-muted);
-  cursor: pointer;
-  border-radius: var(--oefa-radius-sm);
-  flex-shrink: 0;
-  transition: color 0.15s ease, background-color 0.15s ease;
-
-  &:hover {
-    color: var(--oefa-primary-root);
-    background-color: var(--oefa-surface-muted);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--oefa-focus-ring);
-    outline-offset: 2px;
-  }
-}
-
-/**
- * .oefa-alert-banner — Banner inline de error/validación
- * ─────────────────────────────────────────────────────
- * WCAG 2.2: SC 3.3.1 Error Identification | SC 4.1.3 Status Messages
- * Atributos OBLIGATORIOS en el HTML: role="alert", aria-live="assertive", tabindex="-1"
- *
- * POR QUÉ ESTÁ EN styles.scss (no en un component.scss):
- *   Este patrón es imperativo — se renderiza fuera del árbol de Angular Components
- *   (ej: errores de autenticación en el shell, validaciones de API previas al bootstrap).
- *   No es un Angular Component encapsulado; es una clase CSS global de uso directo en HTML.
- *
- * CUÁNDO USAR ESTE PATRÓN vs el componente Angular:
- *   → .oefa-alert-banner  : HTML puro, fuera de cualquier Angular Component.
- *   → <oefa-alert type="error"> : SIEMPRE dentro de componentes Angular (formularios, vistas).
- *
- * PENDIENTE: Si en el futuro este patrón se consume desde Angular,
- *   migrar a shared/components/alert-banner/ y retirar de aquí.
- */
-.oefa-alert-banner {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  background-color: var(--oefa-error-container);
-  color: var(--oefa-error-on-container);
-  border: 1px solid var(--oefa-error-root);
-  border-radius: var(--oefa-radius-sm);
-  font-family: var(--oefa-font-body);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.25rem;
-  outline: none;
-  animation: oefa-alert-in 0.2s ease-in-out;
-
-  &:focus {
-    box-shadow: 0 0 0 2px var(--oefa-focus-ring);
-  }
-
-  .alert-icon {
-    flex-shrink: 0;
-    color: var(--oefa-error-root);
-  }
-
-  .alert-text {
-    flex: 1;
-  }
-
-  /* Variante: Warning */
-  &.alert-warning {
-    background-color: var(--oefa-warning-container);
-    color: var(--oefa-warning-on-container);
-    border-color: var(--oefa-warning-root);
-
-    .alert-icon {
-      color: var(--oefa-warning-root);
-    }
-  }
-
-  /* Variante: Info */
-  &.alert-info {
-    background-color: var(--oefa-primary-container);
-    color: var(--oefa-primary-on-container);
-    border-color: var(--oefa-primary-root);
-
-    .alert-icon {
-      color: var(--oefa-primary-root);
-    }
-  }
-}
-
-@keyframes oefa-alert-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/**
- * .oefa-help-card — Tarjeta compacta de soporte/ayuda
- * Uso: Centro de Ayuda, Contactar Soporte, Ir a Portal, etc.
- * design-tokens.json > helpActionCard
- */
-.oefa-help-card {
-  flex: 1;
-  background-color: var(--oefa-surface-subtle);
-  border: 1px solid var(--oefa-border-color);
-  border-radius: var(--oefa-radius-md);
-  padding: 10px 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  cursor: pointer;
-  transition: all 0.15s ease-in-out;
-  text-decoration: none;
-  background: none;
-
-  .help-card-icon {
-    color: var(--oefa-primary-root);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.15s ease, color 0.15s ease;
-  }
-
-  .help-card-text {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    span {
-      font-family: var(--oefa-font-body);
-      font-size: 0.75rem;
-      font-weight: 600;
-      line-height: 1.15;
-      text-align: center;
-      color: var(--oefa-text-primary);
-      transition: color 0.15s ease;
-    }
-  }
-
-  &:hover {
-    background-color: var(--oefa-primary-container);
-    border-color: var(--oefa-primary-root);
-    box-shadow: var(--oefa-shadow-sm);
-
-    .help-card-icon {
-      color: var(--oefa-primary-root);
-      transform: translateY(-1px) scale(1.08);
-    }
-
-    .help-card-text span {
-      color: var(--oefa-primary-root);
-    }
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--oefa-focus-ring);
-    outline-offset: 1px;
-  }
-}
-
-.form-label {
-  font-family: var(--oefa-font-body);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--oefa-text-secondary);
-}
-
-.form-input,
-.form-select,
-.form-textarea {
-  font-family: var(--oefa-font-body);
-  font-size: 0.875rem;
-  padding: 10px 14px;
-  border-radius: var(--oefa-radius-md);
-  border: 1px solid var(--oefa-border-color);
-  background-color: var(--oefa-surface-input);
-  color: var(--oefa-text-primary);
-  outline: none;
-  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, background-color 0.15s ease-in-out;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  text-overflow: ellipsis;
-
-  &:focus {
-    border-color: var(--oefa-primary-root);
-    box-shadow: 0 0 0 3px var(--oefa-focus-glow);
-  }
-
-  &::placeholder {
-    color: var(--oefa-text-muted);
-  }
-
-  &:disabled {
-    background-color: var(--oefa-surface-muted);
-    border-color: var(--oefa-border-color-subtle);
-    color: var(--oefa-text-muted);
-    cursor: not-allowed;
-    opacity: 0.75;
-  }
-}
-
-.form-select {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  padding-right: 36px;
-  background-image: var(--oefa-select-chevron);
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 16px 16px;
-  cursor: pointer;
-
-  option {
-    background-color: var(--oefa-surface-card);
-    color: var(--oefa-text-primary);
-  }
-}
-
-.form-select-sm {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  height: 36px;
-  padding: 0 30px 0 10px;
-  border: 1px solid var(--oefa-border-color);
-  border-radius: var(--oefa-radius-sm);
-  font-family: var(--oefa-font-body);
-  font-size: 0.875rem;
-  background-color: var(--oefa-surface-input);
-  color: var(--oefa-text-primary);
-  background-image: var(--oefa-select-chevron);
-  background-repeat: no-repeat;
-  background-position: right 8px center;
-  background-size: 14px 14px;
-  outline: none;
-  cursor: pointer;
-  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
-
-  &:focus {
-    border-color: var(--oefa-primary-root);
-    box-shadow: 0 0 0 3px var(--oefa-focus-glow);
-  }
-
-  &:disabled {
-    background-color: var(--oefa-surface-muted);
-    border-color: var(--oefa-border-color-subtle);
-    color: var(--oefa-text-muted);
-    cursor: not-allowed;
-    opacity: 0.75;
-  }
-
-  option {
-    background-color: var(--oefa-surface-card);
-    color: var(--oefa-text-primary);
-  }
-}
-
-select,
-input,
-textarea {
-  box-sizing: border-box;
-  max-width: 100%;
-}
-
-input[type="checkbox"],
-input[type="radio"] {
-  accent-color: var(--oefa-primary-root);
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: 2px solid var(--oefa-primary-root);
-    outline-offset: 2px;
-    border-radius: 2px;
-  }
-}
-
-.form-checkbox-label {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--oefa-spacing-xs);
-  cursor: pointer;
-  user-select: none;
-  font-size: 0.875rem;
-  color: var(--oefa-text-primary);
-  font-weight: 500;
-  padding: 4px 6px;
-  border-radius: var(--oefa-radius-sm);
-  transition: background-color var(--oefa-duration-short, 150ms) var(--oefa-ease-standard, ease);
-
-  &:hover {
-    background-color: var(--oefa-surface-subtle);
-  }
-}
-
-input[type="date"],
-input[type="time"],
-input[type="datetime-local"] {
-  color-scheme: inherit;
-
-  &::-webkit-calendar-picker-indicator {
-    cursor: pointer;
-    opacity: 0.75;
-    transition: opacity 0.15s ease;
-
-    &:hover {
-      opacity: 1;
-    }
-  }
-}
-
-[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
-[data-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator,
-[data-theme="dark"] input[type="datetime-local"]::-webkit-calendar-picker-indicator,
-body.dark-theme input[type="date"]::-webkit-calendar-picker-indicator,
-body.dark-theme input[type="time"]::-webkit-calendar-picker-indicator,
-body.dark-theme input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-  filter: invert(0.8);
-}
-
-.form-help {
-  font-size: 0.75rem;
-  color: var(--oefa-text-muted);
 }
 
 /* Campo de búsqueda con icono y botón limpiar para encabezados (Header Search con buffer anti-recorte) */
@@ -1818,9 +564,10 @@ body.dark-theme input[type="datetime-local"]::-webkit-calendar-picker-indicator 
     background-color: var(--oefa-surface-input, var(--oefa-surface-card));
     color: var(--oefa-text-primary);
     transition: border-color var(--oefa-duration-short, 0.15s) ease,
-                box-shadow var(--oefa-duration-short, 0.15s) ease;
+      box-shadow var(--oefa-duration-short, 0.15s) ease;
 
-    &:focus, &:focus-visible {
+    &:focus,
+    &:focus-visible {
       outline: 2px solid var(--oefa-primary-root);
       outline-offset: 1px;
       border-color: var(--oefa-primary-root);
@@ -1841,7 +588,7 @@ body.dark-theme input[type="datetime-local"]::-webkit-calendar-picker-indicator 
     padding: var(--oefa-spacing-3xs, 2px);
     border-radius: var(--oefa-radius-sm, 4px);
     transition: color var(--oefa-duration-short, 0.15s) ease,
-                background-color var(--oefa-duration-short, 0.15s) ease;
+      background-color var(--oefa-duration-short, 0.15s) ease;
 
     &:hover {
       color: var(--oefa-text-primary);
@@ -1853,37 +600,6 @@ body.dark-theme input[type="datetime-local"]::-webkit-calendar-picker-indicator 
       outline-offset: 2px;
       color: var(--oefa-primary-root);
     }
-  }
-}
-
-/* ── Utilidades para Modales con Pasos / Steppers (Anti-Layout Shift & Ley de Fitts) ── */
-.modal-step-body {
-  padding: 0 4px var(--oefa-spacing-sm, 12px);
-  min-height: 430px;
-  display: flex;
-  flex-direction: column;
-  transition: min-height var(--oefa-duration-short-4, 250ms) var(--oefa-ease-standard, cubic-bezier(0.2, 0, 0, 1));
-
-  @media (max-width: 640px) {
-    min-height: auto;
-  }
-}
-
-.step-pane {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  animation: modalStepFadeIn var(--oefa-duration-short-4, 200ms) var(--oefa-ease-standard, cubic-bezier(0.2, 0, 0, 1)) forwards;
-}
-
-@keyframes modalStepFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -1941,136 +657,6 @@ select.table-input,
   border-color: var(--oefa-primary-container-hc) !important;
   background-color: var(--oefa-surface-input) !important;
   color: var(--oefa-text-primary) !important;
-}
-
-/* ==========================================================================
-   OEFA DESIGN TOKENS — TABS & NAVIGATION MOLECULES
-   ========================================================================== */
-.tabs-header {
-  display: flex;
-  gap: 4px;
-  border-bottom: 2px solid var(--oefa-border-color);
-  padding-bottom: 0;
-}
-
-.tab-btn {
-  padding: 10px 16px;
-  font-family: var(--oefa-font-display);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--oefa-text-secondary);
-  background: transparent;
-  border: none;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -2px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: all 0.15s ease;
-
-  &:hover {
-    color: var(--oefa-primary-root);
-    background-color: var(--oefa-surface-subtle);
-  }
-
-  &.active {
-    color: var(--oefa-primary-root);
-    border-bottom-color: var(--oefa-primary-root);
-    background-color: var(--oefa-surface-card);
-  }
-}
-
-.tab-badge {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 100px;
-  background-color: var(--oefa-primary-container);
-  color: var(--oefa-primary-on-container);
-}
-
-/* ==========================================================================
-   OEFA DESIGN TOKENS — STEPPER WIZARD (3-STEP PROGRESS)
-   ========================================================================== */
-.step-wizard {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  position: relative;
-}
-
-.step-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  z-index: 2;
-
-  .step-circle {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background-color: var(--oefa-surface-muted);
-    color: var(--oefa-text-muted);
-    font-family: var(--oefa-font-display);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid var(--oefa-border-color);
-    transition: all 0.2s ease;
-  }
-
-  .step-title {
-    font-family: var(--oefa-font-display);
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--oefa-text-muted);
-  }
-
-  .step-desc {
-    font-size: 0.75rem;
-    color: var(--oefa-text-muted);
-  }
-
-  &.active {
-    .step-circle {
-      background-color: var(--oefa-primary-root);
-      color: var(--oefa-primary-on);
-      border-color: var(--oefa-primary-root);
-      box-shadow: 0 0 0 4px var(--oefa-primary-container);
-    }
-
-    .step-title {
-      color: var(--oefa-primary-root);
-      font-weight: 700;
-    }
-  }
-
-  &.completed {
-    .step-circle {
-      background-color: var(--oefa-primary-root);
-      color: var(--oefa-primary-on, #FFFFFF);
-      border-color: var(--oefa-primary-root);
-    }
-
-    .step-title {
-      color: var(--oefa-text-primary);
-    }
-  }
-}
-
-.step-line {
-  flex: 1;
-  height: 2px;
-  background-color: var(--oefa-border-color);
-  margin: 0 16px;
-
-  &.completed {
-    background-color: var(--oefa-primary-root);
-  }
 }
 
 /* ==========================================================================
@@ -2194,7 +780,7 @@ select.table-input,
         color: var(--oefa-portal-hero-pill-text, var(--oefa-text-primary, #1D1D1B));
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
         transition: background var(--oefa-duration-short-2, 100ms) var(--oefa-ease-standard),
-                    color 0.3s ease, border-color 0.3s ease;
+          color 0.3s ease, border-color 0.3s ease;
 
         &:hover {
           background: rgba(255, 255, 255, 0.98);
@@ -2262,661 +848,6 @@ select.table-input,
   .spec-row,
   .chip-row {
     grid-template-columns: 1fr !important;
-  }
-}
-
-/* ══════════════════════════════════════════════════════════════
-   GLOBAL TAB COMPONENT — OEFA Design System Standard
-   Reutilizable en todos los proyectos basados en este starter.
-   
-   Variantes disponibles:
-     • (default)      → pill-tabs: fondo card, border-radius
-     • underline-tabs → borde inferior, sin background sólido
-   
-   Scroll horizontal automático cuando las pestañas no caben.
-   ══════════════════════════════════════════════════════════════ */
-
-/* Contenedor exterior (cada vista puede customizar border/bg) */
-.tabs-nav-container {
-  overflow: hidden;
-  cursor: grab;
-
-  /* Indica que es arrastrable con mouse */
-  &:active {
-    cursor: grabbing;
-  }
-}
-
-/* Barra de pestañas — scroll horizontal cuando no caben */
-.tabs-nav {
-  display: flex;
-  gap: 0;
-  padding: 6px 8px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  /* Ocultar scrollbar pero mantener funcionalidad */
-  scrollbar-width: none;
-  /* Firefox */
-  -ms-overflow-style: none;
-
-  /* IE/Edge legacy */
-  &::-webkit-scrollbar {
-    display: none;
-    /* Chrome/Safari */
-  }
-
-  /* Drag-to-scroll con mouse: implementado en DragScrollDirective */
-  /* Uso: <div class="tabs-nav" dragScroll> */
-}
-
-/* Flechas de Navegación estilo Material UI (aparecen al hacer hover en el contenedor) */
-.tab-scroll-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--oefa-border-color, #E2E8F0);
-  background: var(--oefa-surface-card, #FFFFFF);
-  color: var(--oefa-text-primary, #1D1D1B);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease, background-color 0.15s ease, transform 0.15s ease;
-
-  &:hover {
-    background-color: var(--oefa-primary-container, #EEF4FF);
-    color: var(--oefa-primary-root, #144AA7);
-    transform: translateY(-50%) scale(1.08);
-  }
-
-  &.visible {
-
-    /* Mostrar flechas únicamente cuando se hace hover en la barra contenedora */
-    .tabs-nav-container:hover & {
-      opacity: 0.92;
-      pointer-events: auto;
-
-      &:hover {
-        opacity: 1;
-      }
-    }
-  }
-
-  &.tab-scroll-arrow-left {
-    left: 6px;
-  }
-
-  &.tab-scroll-arrow-right {
-    right: 6px;
-  }
-}
-
-/* Botón individual de pestaña */
-.tab-button {
-  display: flex;
-  flex-shrink: 0;
-  /* Evita que se compriman */
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border: none;
-  background: transparent;
-  border-radius: var(--oefa-radius-sm);
-  cursor: pointer;
-  color: var(--oefa-text-secondary);
-  font-family: 'Inter', sans-serif;
-  font-size: 0.875rem;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: background 0.15s ease, color 0.15s ease;
-
-  &:hover {
-    background: var(--oefa-surface-subtle);
-    color: var(--oefa-primary-root);
-  }
-
-  &.active {
-    background: var(--oefa-primary-container);
-    color: var(--oefa-primary-on-container);
-    font-weight: 600;
-  }
-}
-
-/* Badge dentro de pestaña */
-.tab-badge {
-  background: var(--oefa-surface-muted);
-  color: var(--oefa-text-secondary);
-  border-radius: 100px;
-  padding: 1px 8px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
-
-  .active & {
-    background: var(--oefa-primary-root);
-    color: var(--oefa-primary-on);
-  }
-}
-
-/* Puntito indicador dentro de pestaña (alertas / novedades) */
-.tab-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  display: inline-block;
-  flex-shrink: 0;
-  box-shadow: 0 0 0 2px var(--oefa-surface-card, #FFFFFF);
-
-  &.tab-dot-danger {
-    background-color: var(--oefa-danger-500, #EF4444);
-  }
-
-  &.tab-dot-warning {
-    background-color: var(--oefa-warning-500, #F59E0B);
-  }
-
-  &.tab-dot-primary {
-    background-color: var(--oefa-primary-root, #144AA7);
-  }
-
-  &.tab-dot-success {
-    background-color: var(--oefa-success-500, #10B981);
-  }
-}
-
-/* Área de contenido debajo de las pestañas */
-.tab-content-area {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* ══════════════════════════════════════════════════════════════
-   GLOBAL RESPONSIVE TABLE FILTERS COMPONENT — OEFA Design System
-   ══════════════════════════════════════════════════════════════ */
-
-/* Carrusel de Chips de Filtro Rápido */
-.filter-chips-carousel {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding: 4px 0;
-  width: 100%;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-.filter-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  height: 32px;
-  border-radius: var(--oefa-radius-full);
-  background-color: var(--oefa-surface-subtle);
-  border: 1px solid var(--oefa-border-color);
-  color: var(--oefa-text-secondary);
-  font-family: var(--oefa-font-body);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background-color var(--oefa-duration-short, 150ms) var(--oefa-ease-standard, ease),
-    border-color var(--oefa-duration-short, 150ms) var(--oefa-ease-standard, ease),
-    color var(--oefa-duration-short, 150ms) var(--oefa-ease-standard, ease),
-    transform var(--oefa-duration-short-1, 50ms) var(--oefa-ease-standard, ease);
-
-  &:active {
-    transform: scale(0.96);
-  }
-
-  &:hover {
-    border-color: var(--oefa-primary-root);
-    color: var(--oefa-primary-root);
-    background-color: var(--oefa-primary-container);
-  }
-
-  &.active {
-    background-color: var(--oefa-primary-root);
-    border-color: var(--oefa-primary-root);
-    color: var(--oefa-primary-on);
-    font-weight: 600;
-  }
-
-  &.chip-clear {
-    border-style: dashed;
-    color: var(--oefa-error-root);
-    border-color: var(--oefa-error-root);
-
-    &:hover {
-      background-color: var(--oefa-error-container);
-    }
-  }
-}
-
-/* Backdrop y Drawer Deslizable Móvil */
-.mobile-filter-backdrop {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(3px);
-  z-index: 120;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  animation: backdropFadeIn 0.2s ease-out;
-}
-
-@keyframes backdropFadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-.mobile-filter-drawer {
-  background-color: var(--oefa-surface-card);
-  width: 100%;
-  max-width: 500px;
-  max-height: 88vh;
-  max-height: 88dvh;
-  border-radius: 20px 20px 0 0;
-  box-shadow: var(--oefa-shadow-flyout);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  animation: drawerSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  border-top: 1px solid var(--oefa-border-color);
-}
-
-@keyframes drawerSlideUp {
-  from {
-    transform: translateY(100%);
-  }
-
-  to {
-    transform: translateY(0);
-  }
-}
-
-.drawer-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--oefa-border-color);
-  flex-shrink: 0;
-
-  .drawer-title-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    h3 {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--oefa-text-primary);
-    }
-  }
-
-  .btn-drawer-close {
-    background: transparent;
-    border: none;
-    font-size: 1.25rem;
-    color: var(--oefa-text-secondary);
-    cursor: pointer;
-    padding: 6px;
-    border-radius: var(--oefa-radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    &:hover {
-      background-color: var(--oefa-surface-subtle);
-      color: var(--oefa-text-primary);
-    }
-  }
-}
-
-.drawer-body {
-  padding: 18px 20px;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  flex: 1 1 auto;
-}
-
-.drawer-footer {
-  padding: 14px 20px;
-  border-top: 1px solid var(--oefa-border-color);
-  background-color: var(--oefa-surface-subtle);
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  flex-shrink: 0;
-
-  .btn-drawer-clear {
-    flex: 1;
-  }
-
-  .btn-drawer-apply {
-    flex: 2;
-  }
-}
-
-/* ══════════════════════════════════════════════════════════════
-   GLOBAL SKELETON COMPONENT — OEFA Design System (WCAG 2.2)
-   ══════════════════════════════════════════════════════════════ */
-
-.oefa-skeleton {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--oefa-surface-subtle, #F8FAFC);
-  border-radius: var(--oefa-radius-sm, 4px);
-  display: block;
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(90deg,
-        rgba(226, 232, 240, 0) 0%,
-        rgba(226, 232, 240, 0.65) 50%,
-        rgba(226, 232, 240, 0) 100%);
-    transform: translateX(-100%);
-    animation: oefa-shimmer 1.5s infinite ease-in-out;
-  }
-
-  &.skeleton-text {
-    border-radius: var(--oefa-radius-sm, 4px);
-    margin-bottom: 4px;
-
-    &:last-child {
-      margin-bottom: 0;
-    }
-  }
-
-  &.skeleton-rect {
-    border-radius: var(--oefa-radius-md, 8px);
-  }
-
-  &.skeleton-circle {
-    border-radius: var(--oefa-radius-full, 9999px);
-  }
-}
-
-/* Modo oscuro para Skeleton */
-[data-theme="dark"] .oefa-skeleton {
-  background-color: var(--oefa-surface-subtle, #172238);
-
-  &::after {
-    background: linear-gradient(90deg,
-        rgba(30, 41, 59, 0) 0%,
-        rgba(51, 65, 85, 0.45) 50%,
-        rgba(30, 41, 59, 0) 100%);
-  }
-}
-
-@keyframes oefa-shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-/* ══════════════════════════════════════════════════════════════
-   GLOBAL USER MENU COMPONENT — <oefa-user-menu>
-   OEFA Design System Standard (8.3 — WCAG 2.2)
-   ══════════════════════════════════════════════════════════════ */
-
-.oefa-user-menu {
-  position: relative;
-  display: inline-block;
-
-  .user-menu-trigger {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 4px 8px;
-    border-radius: var(--oefa-radius-full);
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--oefa-text-primary);
-    transition: background 0.15s;
-
-    &:hover {
-      background: var(--oefa-surface-subtle);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--oefa-primary-root);
-      outline-offset: 2px;
-    }
-  }
-
-  .user-menu-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: var(--oefa-radius-full);
-    background: linear-gradient(135deg, var(--oefa-primary-root), var(--oefa-secondary-root));
-    color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 0.8125rem;
-    flex-shrink: 0;
-  }
-
-  .user-menu-dropdown {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    width: 300px;
-    background: var(--oefa-surface-card);
-    border: 1px solid var(--oefa-border-color);
-    border-radius: var(--oefa-radius-md);
-    box-shadow: var(--oefa-shadow-flyout);
-    z-index: 50;
-    overflow: hidden;
-    animation: oefa-toast-in 0.15s ease;
-  }
-
-  .user-menu-profile {
-    padding: 16px;
-    background: var(--oefa-surface-subtle);
-    border-bottom: 1px solid var(--oefa-border-color);
-
-    .profile-name {
-      font-weight: 700;
-      font-size: 0.875rem;
-      color: var(--oefa-text-primary);
-    }
-
-    .profile-role {
-      font-size: 0.75rem;
-      color: var(--oefa-text-secondary);
-    }
-
-    .profile-email {
-      font-size: 0.75rem;
-      color: var(--oefa-text-muted);
-    }
-
-    .profile-area {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 0.6875rem;
-      padding: 2px 8px;
-      border-radius: var(--oefa-radius-full);
-      background: var(--oefa-primary-container);
-      color: var(--oefa-primary-on-container);
-      font-weight: 600;
-    }
-  }
-
-  .user-menu-section {
-    padding: 8px 0;
-    border-bottom: 1px solid var(--oefa-border-color);
-
-    &:last-child {
-      border-bottom: none;
-    }
-  }
-
-  .user-menu-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    padding: 10px 16px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--oefa-text-primary);
-    font-size: 0.875rem;
-    text-align: left;
-    transition: background 0.15s;
-
-    &:hover {
-      background: var(--oefa-surface-subtle);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--oefa-primary-root);
-      outline-offset: -2px;
-    }
-
-    &.logout-item {
-      color: var(--oefa-error-root);
-    }
-  }
-
-  /* Selector de tema — píldoras */
-  .theme-pills {
-    display: flex;
-    gap: 4px;
-    padding: 8px 16px;
-
-    .theme-pill {
-      flex: 1;
-      padding: 5px 8px;
-      border-radius: var(--oefa-radius-full);
-      border: 1px solid var(--oefa-border-color);
-      background: none;
-      color: var(--oefa-text-secondary);
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s;
-
-      &:hover {
-        background: var(--oefa-surface-subtle);
-      }
-
-      &.active {
-        background: var(--oefa-primary-root);
-        color: var(--oefa-primary-on);
-        border-color: var(--oefa-primary-root);
-      }
-    }
-  }
-}
-
-/* ══════════════════════════════════════════════════════════════
-   GLOBAL DATE PICKER COMPONENT — <oefa-date-picker>
-   OEFA Design System Standard (8.4 — WCAG 2.2 SC 1.3.5)
-   ══════════════════════════════════════════════════════════════ */
-
-.oefa-date-picker {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-
-  .date-picker-label {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--oefa-text-secondary);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-
-    .required-mark {
-      color: var(--oefa-error-root);
-    }
-  }
-
-  .date-picker-input {
-    height: 40px;
-    padding: 0 12px;
-    border: 1px solid var(--oefa-border-color);
-    border-radius: var(--oefa-radius-sm);
-    background: var(--oefa-surface-card);
-    color: var(--oefa-text-primary);
-    font-family: var(--oefa-font-body);
-    font-size: 0.875rem;
-    width: 100%;
-    box-sizing: border-box;
-    color-scheme: light dark;
-    transition: border-color 0.15s, box-shadow 0.15s;
-
-    &:focus {
-      outline: none;
-      border-color: var(--oefa-primary-root);
-      box-shadow: 0 0 0 3px var(--oefa-primary-container);
-    }
-
-    &:disabled {
-      background: var(--oefa-surface-muted);
-      border-color: var(--oefa-border-color-subtle);
-      color: var(--oefa-text-muted);
-      cursor: not-allowed;
-    }
-
-    &.has-error {
-      border-color: var(--oefa-error-root);
-
-      &:focus {
-        box-shadow: 0 0 0 3px var(--oefa-error-container);
-      }
-    }
-  }
-
-  .date-picker-error {
-    font-size: 0.75rem;
-    color: var(--oefa-error-root);
-    display: flex;
-    align-items: center;
-    gap: 4px;
   }
 }
 
@@ -3058,163 +989,7 @@ select.table-input,
   }
 }
 
-/* ══════════════════════════════════════════════════════════════
-   GLOBAL FLOATING TOOLTIP PORTAL — Smart Viewport Positioning
-   Inmune a recortes por contenedores con overflow (tabs, tables, cards).
-   ══════════════════════════════════════════════════════════════ */
-.oefa-floating-tooltip {
-  position: fixed;
-  z-index: 10000;
-  background-color: var(--oefa-surface-tooltip, #0F172A);
-  color: var(--oefa-tooltip-text, #F8FAFC);
-  font-family: var(--oefa-font-body, 'Inter', sans-serif);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.35;
-  padding: 6px 10px;
-  border-radius: var(--oefa-radius-sm, 4px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
-  pointer-events: none;
-  max-width: 280px;
-  word-wrap: break-word;
-  opacity: 0;
-  transform: scale(0.96);
-  transition: opacity 0.12s ease, transform 0.12s ease;
-  box-sizing: border-box;
-
-  &.visible {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  .floating-tooltip-arrow {
-    position: absolute;
-    width: 0;
-    height: 0;
-    border: 5px solid transparent;
-    pointer-events: none;
-  }
-
-  &[data-placement="top"] .floating-tooltip-arrow {
-    bottom: -10px;
-    border-top-color: var(--oefa-surface-tooltip, #0F172A);
-    transform: translateX(-50%);
-  }
-
-  &[data-placement="bottom"] .floating-tooltip-arrow {
-    top: -10px;
-    border-bottom-color: var(--oefa-surface-tooltip, #0F172A);
-    transform: translateX(-50%);
-  }
-
-  &[data-placement="left"] .floating-tooltip-arrow {
-    right: -10px;
-    border-left-color: var(--oefa-surface-tooltip, #0F172A);
-    transform: translateY(-50%);
-  }
-
-  &[data-placement="right"] .floating-tooltip-arrow {
-    left: -10px;
-    border-right-color: var(--oefa-surface-tooltip, #0F172A);
-    transform: translateY(-50%);
-  }
-}
-
-/* ==========================================================================
-   OEFA SELECTION CARD COMPONENT
-   ========================================================================== */
-.oefa-selection-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 16px;
-  min-height: 48px;
-  background-color: var(--oefa-surface-card);
-  border: 1.5px solid var(--oefa-border-color);
-  border-radius: var(--oefa-radius-md, 8px);
-  cursor: pointer;
-  user-select: none;
-  transition: all 0.2s ease;
-  box-sizing: border-box;
-
-  &:hover:not(.disabled) {
-    border-color: var(--oefa-primary-root);
-    background-color: var(--oefa-surface-subtle);
-  }
-
-  &.selected {
-    border-color: var(--oefa-primary-root);
-    background-color: var(--oefa-primary-container);
-
-    [data-theme="dark"] & {
-      background-color: rgba(118, 163, 239, 0.12);
-      border-color: var(--oefa-primary-root);
-    }
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--oefa-focus-ring);
-    outline-offset: 2px;
-  }
-
-  &.disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
-}
-
-/* ==========================================================================
-   OEFA FILE UPLOADER COMPONENT
-   ========================================================================== */
-.oefa-file-dropzone {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 28px 16px;
-  border: 2px dashed var(--oefa-border-color);
-  border-radius: var(--oefa-radius-md, 8px);
-  background-color: var(--oefa-surface-subtle);
-  text-align: center;
-  cursor: pointer;
-  transition: border-color var(--oefa-duration-short) var(--oefa-ease-standard),
-    background-color var(--oefa-duration-short) var(--oefa-ease-standard),
-    transform var(--oefa-duration-medium) var(--oefa-ease-emphasized),
-    box-shadow var(--oefa-duration-medium) var(--oefa-ease-emphasized);
-  box-sizing: border-box;
-
-  &:hover:not(.disabled) {
-    border-color: var(--oefa-primary-root);
-    background-color: var(--oefa-surface-card);
-    transform: translateY(-2px);
-    box-shadow: var(--oefa-shadow-md);
-  }
-
-  &.drag-active {
-    border-color: var(--oefa-primary-root);
-    background-color: var(--oefa-primary-container);
-
-    [data-theme="dark"] & {
-      background-color: rgba(118, 163, 239, 0.15);
-    }
-  }
-
-  &.has-error {
-    border-color: var(--oefa-error-root);
-    background-color: var(--oefa-error-container);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--oefa-focus-ring);
-    outline-offset: 2px;
-  }
-
-  &.disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-}
+/* Los estilos de .oefa-floating-tooltip ahora están encapsulados en info-tooltip.component.scss */
 
 /* ==========================================================================
    OEFA GLOBAL MOTION UTILITIES (Material 3 Expressive)
@@ -3297,6 +1072,16 @@ select.table-input,
    OEFA LAYOUT, GRID & CARD SYSTEM (WCAG 2.1 / 2.2 AA COMPLIANT)
    Elimina la necesidad de CSS local en módulos y vistas.
    ========================================================================== */
+
+/* Propagación de flexbox y altura 100% para vistas enrutadas en el workspace */
+.workspace-card>*:not(router-outlet) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+}
 
 /* 1. Contenedores de Página */
 .oefa-page,
@@ -3430,59 +1215,222 @@ select.table-input,
   max-width: 100%;
 }
 
-.oefa-col-1  { flex: 0 0 8.333333%;  max-width: 8.333333%; }
-.oefa-col-2  { flex: 0 0 16.666667%; max-width: 16.666667%; }
-.oefa-col-3  { flex: 0 0 25%;        max-width: 25%; }
-.oefa-col-4  { flex: 0 0 33.333333%; max-width: 33.333333%; }
-.oefa-col-5  { flex: 0 0 41.666667%; max-width: 41.666667%; }
-.oefa-col-6  { flex: 0 0 50%;        max-width: 50%; }
-.oefa-col-7  { flex: 0 0 58.333333%; max-width: 58.333333%; }
-.oefa-col-8  { flex: 0 0 66.666667%; max-width: 66.666667%; }
-.oefa-col-9  { flex: 0 0 75%;        max-width: 75%; }
-.oefa-col-10 { flex: 0 0 83.333333%; max-width: 83.333333%; }
-.oefa-col-11 { flex: 0 0 91.666667%; max-width: 91.666667%; }
-.oefa-col-12 { flex: 0 0 100%;       max-width: 100%; }
+.oefa-col-1 {
+  flex: 0 0 8.333333%;
+  max-width: 8.333333%;
+}
+
+.oefa-col-2 {
+  flex: 0 0 16.666667%;
+  max-width: 16.666667%;
+}
+
+.oefa-col-3 {
+  flex: 0 0 25%;
+  max-width: 25%;
+}
+
+.oefa-col-4 {
+  flex: 0 0 33.333333%;
+  max-width: 33.333333%;
+}
+
+.oefa-col-5 {
+  flex: 0 0 41.666667%;
+  max-width: 41.666667%;
+}
+
+.oefa-col-6 {
+  flex: 0 0 50%;
+  max-width: 50%;
+}
+
+.oefa-col-7 {
+  flex: 0 0 58.333333%;
+  max-width: 58.333333%;
+}
+
+.oefa-col-8 {
+  flex: 0 0 66.666667%;
+  max-width: 66.666667%;
+}
+
+.oefa-col-9 {
+  flex: 0 0 75%;
+  max-width: 75%;
+}
+
+.oefa-col-10 {
+  flex: 0 0 83.333333%;
+  max-width: 83.333333%;
+}
+
+.oefa-col-11 {
+  flex: 0 0 91.666667%;
+  max-width: 91.666667%;
+}
+
+.oefa-col-12 {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
 
 @media (min-width: $oefa-bp-sm) {
-  .oefa-col-sm-1  { flex: 0 0 8.333333%;  max-width: 8.333333%; }
-  .oefa-col-sm-2  { flex: 0 0 16.666667%; max-width: 16.666667%; }
-  .oefa-col-sm-3  { flex: 0 0 25%;        max-width: 25%; }
-  .oefa-col-sm-4  { flex: 0 0 33.333333%; max-width: 33.333333%; }
-  .oefa-col-sm-6  { flex: 0 0 50%;        max-width: 50%; }
-  .oefa-col-sm-8  { flex: 0 0 66.666667%; max-width: 66.666667%; }
-  .oefa-col-sm-12 { flex: 0 0 100%;       max-width: 100%; }
+  .oefa-col-sm-1 {
+    flex: 0 0 8.333333%;
+    max-width: 8.333333%;
+  }
+
+  .oefa-col-sm-2 {
+    flex: 0 0 16.666667%;
+    max-width: 16.666667%;
+  }
+
+  .oefa-col-sm-3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+
+  .oefa-col-sm-4 {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+  }
+
+  .oefa-col-sm-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  .oefa-col-sm-8 {
+    flex: 0 0 66.666667%;
+    max-width: 66.666667%;
+  }
+
+  .oefa-col-sm-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
 }
 
 @media (min-width: $oefa-bp-md) {
-  .oefa-col-md-1  { flex: 0 0 8.333333%;  max-width: 8.333333%; }
-  .oefa-col-md-2  { flex: 0 0 16.666667%; max-width: 16.666667%; }
-  .oefa-col-md-3  { flex: 0 0 25%;        max-width: 25%; }
-  .oefa-col-md-4  { flex: 0 0 33.333333%; max-width: 33.333333%; }
-  .oefa-col-md-6  { flex: 0 0 50%;        max-width: 50%; }
-  .oefa-col-md-8  { flex: 0 0 66.666667%; max-width: 66.666667%; }
-  .oefa-col-md-9  { flex: 0 0 75%;        max-width: 75%; }
-  .oefa-col-md-12 { flex: 0 0 100%;       max-width: 100%; }
+  .oefa-col-md-1 {
+    flex: 0 0 8.333333%;
+    max-width: 8.333333%;
+  }
+
+  .oefa-col-md-2 {
+    flex: 0 0 16.666667%;
+    max-width: 16.666667%;
+  }
+
+  .oefa-col-md-3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+
+  .oefa-col-md-4 {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+  }
+
+  .oefa-col-md-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  .oefa-col-md-8 {
+    flex: 0 0 66.666667%;
+    max-width: 66.666667%;
+  }
+
+  .oefa-col-md-9 {
+    flex: 0 0 75%;
+    max-width: 75%;
+  }
+
+  .oefa-col-md-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
 }
 
 @media (min-width: $oefa-bp-lg) {
-  .oefa-col-lg-1  { flex: 0 0 8.333333%;  max-width: 8.333333%; }
-  .oefa-col-lg-2  { flex: 0 0 16.666667%; max-width: 16.666667%; }
-  .oefa-col-lg-3  { flex: 0 0 25%;        max-width: 25%; }
-  .oefa-col-lg-4  { flex: 0 0 33.333333%; max-width: 33.333333%; }
-  .oefa-col-lg-6  { flex: 0 0 50%;        max-width: 50%; }
-  .oefa-col-lg-8  { flex: 0 0 66.666667%; max-width: 66.666667%; }
-  .oefa-col-lg-9  { flex: 0 0 75%;        max-width: 75%; }
-  .oefa-col-lg-12 { flex: 0 0 100%;       max-width: 100%; }
+  .oefa-col-lg-1 {
+    flex: 0 0 8.333333%;
+    max-width: 8.333333%;
+  }
+
+  .oefa-col-lg-2 {
+    flex: 0 0 16.666667%;
+    max-width: 16.666667%;
+  }
+
+  .oefa-col-lg-3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+
+  .oefa-col-lg-4 {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+  }
+
+  .oefa-col-lg-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  .oefa-col-lg-8 {
+    flex: 0 0 66.666667%;
+    max-width: 66.666667%;
+  }
+
+  .oefa-col-lg-9 {
+    flex: 0 0 75%;
+    max-width: 75%;
+  }
+
+  .oefa-col-lg-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
 }
 
 @media (min-width: $oefa-bp-xl) {
-  .oefa-col-xl-1  { flex: 0 0 8.333333%;  max-width: 8.333333%; }
-  .oefa-col-xl-2  { flex: 0 0 16.666667%; max-width: 16.666667%; }
-  .oefa-col-xl-3  { flex: 0 0 25%;        max-width: 25%; }
-  .oefa-col-xl-4  { flex: 0 0 33.333333%; max-width: 33.333333%; }
-  .oefa-col-xl-6  { flex: 0 0 50%;        max-width: 50%; }
-  .oefa-col-xl-8  { flex: 0 0 66.666667%; max-width: 66.666667%; }
-  .oefa-col-xl-12 { flex: 0 0 100%;       max-width: 100%; }
+  .oefa-col-xl-1 {
+    flex: 0 0 8.333333%;
+    max-width: 8.333333%;
+  }
+
+  .oefa-col-xl-2 {
+    flex: 0 0 16.666667%;
+    max-width: 16.666667%;
+  }
+
+  .oefa-col-xl-3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+
+  .oefa-col-xl-4 {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+  }
+
+  .oefa-col-xl-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  .oefa-col-xl-8 {
+    flex: 0 0 66.666667%;
+    max-width: 66.666667%;
+  }
+
+  .oefa-col-xl-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
 }
 
 /* 3.1 Layouts Divididos de Pantalla Fija ([fit]="true") y Scroll Automático */
@@ -3518,7 +1466,7 @@ select.table-input,
   box-shadow: var(--oefa-shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.06));
   box-sizing: border-box;
   transition: box-shadow var(--oefa-duration-medium, 300ms) var(--oefa-ease-standard),
-              border-color var(--oefa-duration-medium, 300ms) var(--oefa-ease-standard);
+    border-color var(--oefa-duration-medium, 300ms) var(--oefa-ease-standard);
 
   .oefa-card-header {
     display: flex;
@@ -3529,7 +1477,9 @@ select.table-input,
     padding-bottom: var(--oefa-spacing-sm, 12px);
     border-bottom: 1px solid var(--oefa-border-color-subtle, #f1f5f9);
 
-    h2, h3, h4 {
+    h2,
+    h3,
+    h4 {
       margin: 0;
       color: var(--oefa-text-primary, #1d1d1b);
       font-size: var(--oefa-font-size-h4, 1.25rem);
@@ -3617,34 +1567,94 @@ select.table-input,
   gap: var(--oefa-spacing-md, 16px);
 }
 
-.oefa-gap-xs { gap: var(--oefa-spacing-xs, 8px) !important; }
-.oefa-gap-sm { gap: var(--oefa-spacing-sm, 12px) !important; }
-.oefa-gap-md { gap: var(--oefa-spacing-md, 16px) !important; }
-.oefa-gap-lg { gap: var(--oefa-spacing-xl, 24px) !important; }
+.oefa-gap-xs {
+  gap: var(--oefa-spacing-xs, 8px) !important;
+}
 
-.oefa-mt-xs { margin-top: var(--oefa-spacing-xs, 8px) !important; }
-.oefa-mt-sm { margin-top: var(--oefa-spacing-sm, 12px) !important; }
-.oefa-mt-md { margin-top: var(--oefa-spacing-md, 16px) !important; }
-.oefa-mt-lg { margin-top: var(--oefa-spacing-xl, 24px) !important; }
+.oefa-gap-sm {
+  gap: var(--oefa-spacing-sm, 12px) !important;
+}
 
-.oefa-mb-xs { margin-bottom: var(--oefa-spacing-xs, 8px) !important; }
-.oefa-mb-sm { margin-bottom: var(--oefa-spacing-sm, 12px) !important; }
-.oefa-mb-md { margin-bottom: var(--oefa-spacing-md, 16px) !important; }
-.oefa-mb-lg { margin-bottom: var(--oefa-spacing-xl, 24px) !important; }
+.oefa-gap-md {
+  gap: var(--oefa-spacing-md, 16px) !important;
+}
+
+.oefa-gap-lg {
+  gap: var(--oefa-spacing-xl, 24px) !important;
+}
+
+.oefa-mt-xs {
+  margin-top: var(--oefa-spacing-xs, 8px) !important;
+}
+
+.oefa-mt-sm {
+  margin-top: var(--oefa-spacing-sm, 12px) !important;
+}
+
+.oefa-mt-md {
+  margin-top: var(--oefa-spacing-md, 16px) !important;
+}
+
+.oefa-mt-lg {
+  margin-top: var(--oefa-spacing-xl, 24px) !important;
+}
+
+.oefa-mb-xs {
+  margin-bottom: var(--oefa-spacing-xs, 8px) !important;
+}
+
+.oefa-mb-sm {
+  margin-bottom: var(--oefa-spacing-sm, 12px) !important;
+}
+
+.oefa-mb-md {
+  margin-bottom: var(--oefa-spacing-md, 16px) !important;
+}
+
+.oefa-mb-lg {
+  margin-bottom: var(--oefa-spacing-xl, 24px) !important;
+}
 
 /* 6. Utilidades Flexbox y Alineación Avanzada */
-.oefa-justify-start   { justify-content: flex-start !important; }
-.oefa-justify-center  { justify-content: center !important; }
-.oefa-justify-end     { justify-content: flex-end !important; }
-.oefa-justify-between { justify-content: space-between !important; }
+.oefa-justify-start {
+  justify-content: flex-start !important;
+}
 
-.oefa-align-start     { align-items: flex-start !important; }
-.oefa-align-center    { align-items: center !important; }
-.oefa-align-end       { align-items: flex-end !important; }
+.oefa-justify-center {
+  justify-content: center !important;
+}
 
-.oefa-flex-wrap       { flex-wrap: wrap !important; }
-.oefa-flex-nowrap     { flex-wrap: nowrap !important; }
-.oefa-flex-1          { flex: 1 1 0% !important; }
+.oefa-justify-end {
+  justify-content: flex-end !important;
+}
+
+.oefa-justify-between {
+  justify-content: space-between !important;
+}
+
+.oefa-align-start {
+  align-items: flex-start !important;
+}
+
+.oefa-align-center {
+  align-items: center !important;
+}
+
+.oefa-align-end {
+  align-items: flex-end !important;
+}
+
+.oefa-flex-wrap {
+  flex-wrap: wrap !important;
+}
+
+.oefa-flex-nowrap {
+  flex-wrap: nowrap !important;
+}
+
+.oefa-flex-1 {
+  flex: 1 1 0% !important;
+}
 
 /* 7. Visibilidad y Ocultamiento Responsivo */
 .oefa-hide-sm {
@@ -3684,13 +1694,29 @@ select.table-input,
   white-space: nowrap !important;
 }
 
-.oefa-text-left   { text-align: left !important; }
-.oefa-text-center { text-align: center !important; }
-.oefa-text-right  { text-align: right !important; }
+.oefa-text-left {
+  text-align: left !important;
+}
 
-.oefa-text-muted   { color: var(--oefa-text-muted, #475569) !important; }
-.oefa-text-danger  { color: var(--oefa-error-root, #e51a2f) !important; }
-.oefa-text-success { color: var(--oefa-success-ui-safe, #578221) !important; }
+.oefa-text-center {
+  text-align: center !important;
+}
+
+.oefa-text-right {
+  text-align: right !important;
+}
+
+.oefa-text-muted {
+  color: var(--oefa-text-muted, #475569) !important;
+}
+
+.oefa-text-danger {
+  color: var(--oefa-error-root, #e51a2f) !important;
+}
+
+.oefa-text-success {
+  color: var(--oefa-success-ui-safe, #578221) !important;
+}
 
 /* 9. Divisores y Separadores Visuales */
 .oefa-divider {
@@ -3791,7 +1817,8 @@ select.table-input,
     display: none !important;
   }
 
-  body, html {
+  body,
+  html {
     background: #ffffff !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -3799,6 +1826,10 @@ select.table-input,
     min-height: 100% !important;
     overflow: visible !important;
   }
+
+  /* ==========================================================================
+   NO ELIMINAR - PERMITE EL ESCROL VERTICAL
+   ========================================================================== */
 
   .oefa-app-layout,
   .app-body,

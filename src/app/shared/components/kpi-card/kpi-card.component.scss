@@ -12,8 +12,8 @@
   flex-direction: column;
   box-shadow: var(--oefa-shadow-sm);
   transition: transform var(--oefa-duration-short, 150ms) var(--oefa-ease-standard, ease),
-              box-shadow var(--oefa-duration-short, 150ms) var(--oefa-ease-standard, ease),
-              border-color var(--oefa-duration-short, 150ms) var(--oefa-ease-standard, ease);
+    box-shadow var(--oefa-duration-short, 150ms) var(--oefa-ease-standard, ease),
+    border-color var(--oefa-duration-short, 150ms) var(--oefa-ease-standard, ease);
 
   &.urgent {
     border-color: var(--oefa-tertiary-container-hc);
@@ -83,7 +83,7 @@
   }
 
   &.urgent {
-    color: var(--oefa-error-ui-safe);
+    color: var(--oefa-error-root);
     font-weight: 600;
   }
 }

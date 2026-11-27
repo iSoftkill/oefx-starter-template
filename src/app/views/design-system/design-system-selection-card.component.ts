@@ -1,21 +1,15 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OefaSelectionCardComponent } from '../../shared/components/selection-card/selection-card.component';
+import { OefaPageLayoutComponent } from '../../shared';
 
 @Component({
   selector: 'app-design-system-selection-card',
   standalone: true,
-  imports: [CommonModule, OefaSelectionCardComponent],
+  imports: [CommonModule, OefaSelectionCardComponent, OefaPageLayoutComponent],
   template: `
+  <oefa-page-layout title="Tarjetas de Selección Interactivas (Moléculas)" subtitle="Componente &lt;oefa-selection-card&gt; para tarifas, modalidades de entrega y decisiones guiadas (WCAG 2.2 SC 2.5.8)." [fit]="false">
     <div class="ds-container">
-      <div class="ds-header">
-        <div>
-          <h2>🃏 Tarjetas de Selección Interactivas (Moléculas)</h2>
-          <p class="subtitle">Componente &lt;oefa-selection-card&gt; para tarifas, modalidades de entrega y decisiones guiadas (WCAG 2.2 SC 2.5.8).</p>
-        </div>
-        <span class="ds-badge">MOLÉCULA</span>
-      </div>
-
       <!-- Selección Única (Radio) -->
       <div class="card ds-card">
         <div class="card-header">
@@ -122,6 +116,7 @@ import { OefaSelectionCardComponent } from '../../shared/components/selection-ca
         </div>
       </div>
     </div>
+</oefa-page-layout>
   `,
   styles: [`
     .ds-container { display: flex; flex-direction: column; gap: 24px; }

@@ -3,21 +3,15 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DatePickerComponent } from '../../shared/components/date-picker/date-picker.component';
 import { OefaDateRangePickerComponent, OefaDateRange } from '../../shared/components/date-range-picker/date-range-picker.component';
+import { OefaPageLayoutComponent } from '../../shared';
 
 @Component({
   selector: 'app-design-system-date-picker',
   standalone: true,
-  imports: [CommonModule, FormsModule, DatePickerComponent, OefaDateRangePickerComponent],
+  imports: [CommonModule, FormsModule, DatePickerComponent, OefaDateRangePickerComponent, OefaPageLayoutComponent],
   template: `
+  <oefa-page-layout title="Selector de Fecha Institucional (Moléculas)" subtitle="Componentes &lt;oefa-date-picker&gt; y &lt;oefa-date-range-picker&gt; accesibles con soporte ControlValueAccessor y WCAG 2.2." [fit]="false">
     <div class="ds-container">
-      <div class="ds-header">
-        <div>
-          <h2>📅 Selector de Fecha Institucional (Moléculas)</h2>
-          <p class="subtitle">Componentes &lt;oefa-date-picker&gt; y &lt;oefa-date-range-picker&gt; accesibles con soporte ControlValueAccessor y WCAG 2.2.</p>
-        </div>
-        <span class="ds-badge">MOLÉCULA</span>
-      </div>
-
       <!-- 1. Selector de Fecha Simple -->
       <div class="card ds-card">
         <div class="card-header">
@@ -105,6 +99,7 @@ import { OefaDateRangePickerComponent, OefaDateRange } from '../../shared/compon
         </div>
       </div>
     </div>
+</oefa-page-layout>
   `,
   styles: [`
     .ds-container { display: flex; flex-direction: column; gap: 24px; }

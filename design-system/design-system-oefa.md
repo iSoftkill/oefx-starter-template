@@ -1,4 +1,4 @@
-﻿# Design System OEFA — Fundaciones
+# Design System OEFA — Fundaciones
 
 Sistema de diseño **general**, no atado a un proyecto. Cualquier sistema institucional que use el shell de referencia (header + sidebar de 3 estados que compartiste) debe partir de este documento y de `design-tokens.json`. Lo específico de un proyecto puntual (ej. Control de Pagos de Entregables) vive en un documento aparte que *extiende* esto, nunca lo reemplaza.
 
@@ -357,6 +357,9 @@ Componentes primitivos con **menos de 20 líneas de template y sin lógica de ne
 - **Componente General `<oefa-dropdown>`**: Ubicado en `src/app/shared/components/dropdown/dropdown.component.ts`.
   - Diseñado para menús contextuales, botones de acción agrupada, filtros de selección múltiple y menús kebab en tablas (`align="left" | "right"`).
   - **Control de Cierre (`[closeOnItemClick]="true | false"`)**: Permite mantener el popover abierto al interactuar con formularios, buscadores o checkboxes múltiples.
+  - **Dirección de Despliegue (`[placement]="'auto' | 'top' | 'bottom'"`)**: Por defecto `'auto'`. Si hay menos de `260px` hacia abajo, el menú se despliega automáticamente hacia arriba (`dropup`, `bottom: calc(100% + 6px)`), evitando estirar o desbordar contenedores con scroll vertical (ej: modales o paneles inferiores).
+  - **Posicionamiento Fijo (`[fixedPosition]="true"`)**: Utiliza `position: fixed` calculando coordenadas de viewport para menús en tablas con scroll horizontal/vertical (`overflow: hidden / auto`).
+  - **Ancho Completo (`[fullWidth]="true"`)**: Ajusta el trigger y el contenedor al 100% horizontal de contenedores `form-group`.
   - **Slots Semánticos**:
     - `[trigger]`: Elemento disparador (botón primario, secundario, botón de icono kebab o chips).
     - `[menu]`: Contenedor de opciones con normalización de clases institucionales.
@@ -367,7 +370,7 @@ Componentes primitivos con **menos de 20 líneas de template y sin lógica de ne
     4. **Divisores y Destructivos**: Separador `.dropdown-divider` e items `.dropdown-item.text-danger` para acciones críticas (eliminar, desestimar).
   - **Animación y Ergonomía**: Transición `dropdownPop` con `var(--oefa-duration-short-4)` y curva `var(--oefa-ease-emphasized-decel)`.
   - **Soporte WCAG 2.2**: Cierre con tecla `Escape`, clic exterior (`click outside`) y foco visible `:focus-visible` con `outline: 2px solid var(--oefa-focus-ring)`.
-  - **Tokens de Color**: Fondo `var(--oefa-surface-card)`, borde `var(--oefa-border-color)`, elevación `var(--oefa-shadow-flyout)`, hover en `var(--oefa-surface-subtle)` y acento en `var(--oefa-primary-root)`. Items destructivos con `var(--oefa-error-ui-safe)` y `var(--oefa-error-container)`.
+  - **Tokens de Color**: Fondo `var(--oefa-surface-card)`, borde `var(--oefa-border-color)`, elevación `var(--oefa-shadow-flyout)`, hover en `var(--oefa-surface-subtle)` y acento en `var(--oefa-primary-root)`. Items destructivos con `var( --oefa-error-root)` y `var(--oefa-error-container)`.
 
 - **Menú Desplegable de Usuario (`<oefa-user-menu>`, Header Profile Dropdown)**:
   - **Componente Standalone**: Ubicado en `src/app/shared/components/user-menu/user-menu.component.ts`.
@@ -835,28 +838,30 @@ Componentes primitivos con **menos de 20 líneas de template y sin lógica de ne
   - Foco visible accesible `var(--oefa-focus-ring)` con soporte de teclado `Enter` y `Espacio`.
   - Respeta `prefers-reduced-motion` cancelando la animación de rotación y despliegue.
 
-### 8.22 Estados Vacíos y Sin Resultados (`<oefa-empty-state>`)
+### 8.22 Estados Vacíos, Advertencias y Errores de Carga (`<oefa-empty-state>`)
 - **Clasificación Atomic Design**: **Molécula de Feedback / Estado de Vista**.
 - **Componente Standalone**: Ubicado en `src/app/shared/components/empty-state/empty-state.component.ts`.
-- **Propósito**: Retroalimentación amigable, orientada a la acción y visualmente equilibrada cuando no hay registros, una búsqueda no arroja coincidencias o una bandeja/tabla se encuentra vacía.
-- **Entradas (`Inputs`)**:
-  - `icon: 'search' | 'inbox' | 'folder' | 'alert'`: Tipo de icono SVG vectorial institucional incorporado (default: `'search'`).
-  - `title: string`: Título principal del estado (ej. "No se encontraron órdenes").
-  - `description: string`: Mensaje explicativo o sugerencia de acción para el usuario.
-  - `actionText?: string`: Etiqueta del botón de acción principal opcional (ej. "Limpiar Filtros").
-  - `compact: boolean`: Modo compacto con icono de 52px y relleno optimizado para incrustarse dentro de tablas (`<td colspan="...">`) o tarjetas pequeñas (default: `false`).
+- **Propósito**: Retroalimentación amigable, orientada a la acción y visualmente diferenciada tanto para situaciones sin registros (búsqueda vacía, bandeja limpia) como para incidencias operativas (error de conexión con BD, fallos de API o alertas del sistema).
+- **Entradas (`Inputs`) con nombres en español (y alias en inglés para compatibilidad)**:
+  - `variante` / `variant`: `'neutral' | 'error' | 'advertencia' | 'warning' | 'info'` (default: `'neutral'`). Aplica esquemas de color institucional (rojo con fondo container suave para error, ámbar para advertencia, azul para neutral/info).
+  - `titulo` / `title`: `string`: Título principal del estado (ej. "No se encontraron órdenes", "Error de conexión a la base de datos").
+  - `descripcion` / `description`: `string`: Mensaje explicativo o sugerencia de solución para el usuario.
+  - `icono` / `icon`: `'search' | 'inbox' | 'folder' | 'alert' | 'database' | 'wifi-off'` (autoseleccionado si no se provee: `search` para neutral, `database`/`alert` para error, `alert` para advertencia).
+  - `textoAccion` / `actionText`: `string`: Etiqueta del botón de acción (ej. "Limpiar filtros", "Reintentar").
+  - `varianteBoton`: `'primary' | 'secondary' | 'ghost' | 'excel' | 'danger'` (por defecto `danger` en variantes de error y `primary` en neutral).
+  - `compacto` / `compact`: `boolean`: Modo compacto con icono de 52px optimizado para tablas (`<td colspan="...">`) o tarjetas pequeñas (default: `false`).
 - **Salidas (`Outputs`)**:
-  - `actionClick: EventEmitter<void>`: Se dispara al pulsar el botón de acción configurado con `actionText`.
+  - `accion` / `actionClick: EventEmitter<void>`: Se dispara al pulsar el botón de acción configurado con `textoAccion`.
 - **Slots / Proyección de Contenido (`ng-content`)**:
   - `[icon]`: Permite proyectar un icono o ilustración personalizada en reemplazo de los SVGs predeterminados.
   - Predeterminado (`<ng-content>`): Permite proyectar contenido secundario, guías o enlaces adicionales debajo de la descripción.
   - `[actions]`: Permite proyectar botones de acción personalizados o agrupaciones de botones complejas.
 - **Tokens y Modo Oscuro**:
-  - Círculo de icono: fondo `var(--oefa-surface-subtle)`, borde `var(--oefa-border-color)`, color de trazo `var(--oefa-primary-root)`.
-  - Tipografía: Título con `var(--oefa-font-display)` y `var(--oefa-text-primary)`; descripción con `var(--oefa-text-secondary)`.
-  - Transición suave de superficies con `var(--oefa-duration-short)` y `var(--oefa-ease-standard)`.
+  - **Neutral**: Círculo de icono `var(--oefa-surface-subtle)`, borde `var(--oefa-border-color)`, trazo `var(--oefa-primary-root)`.
+  - **Error**: Fondo `var(--oefa-error-container)`, borde `var(--oefa-error-container-hc)`, trazo `var(--oefa-error-root)`, título `var(--oefa-error-on-container)`.
+  - **Advertencia**: Fondo `var(--oefa-warning-container)`, borde `var(--oefa-warning-container-hc)`, trazo `var(--oefa-warning-ui-safe)`.
 - **Accesibilidad (WCAG 2.2)**:
-  - Contenedor con `role="region"` y `[attr.aria-label]="title || 'Estado vacío'"`.
+  - Contenedor con `role="region"` y `[attr.aria-label]="titulo || 'Estado de la vista'"`.
   - Iconos decorativos encapsulados con `aria-hidden="true"`.
   - Botón de acción con foco visible y contraste accesible acorde al estándar `<oefa-button>`.
 

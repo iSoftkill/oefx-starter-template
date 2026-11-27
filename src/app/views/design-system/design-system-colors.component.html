@@ -1,7 +1,21 @@
-<oefa-page-layout title="🎨 Catálogo Integral de Colores & Tokens OEFA" subtitle="Tokens semánticos de color, escalas monocromáticas (tonal ramps 10–99), contrastes normados y guía de
+<oefa-page-layout title="Catálogo Integral de Colores & Tokens OEFA" subtitle="Tokens semánticos de color, escalas monocromáticas (tonal ramps 10–99), contrastes normados y guía de
           aplicación en componentes institucionales." [fit]="false">
 
-  <div class="ds-colors-container">
+
+  <div actions class="oefa-flex-row oefa-items-center oefa-gap-sm" style="flex-wrap: wrap;">
+    <div class="search-field-container">
+      <oefa-icon name="search" [size]="16" class="search-icon" />
+      <input type="text" class="form-input" placeholder="Buscar token, HEX, componente o uso..."
+        [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" />
+      @if (searchQuery()) {
+      <button class="btn-clear-search" (click)="searchQuery.set('')" title="Limpiar búsqueda">
+        <oefa-icon name="close" [size]="14" />
+      </button>
+      }
+    </div>
+  </div>
+
+  <div class="ds-container">
     <!-- Toast flotante de copiado -->
     @if (copiedToken()) {
     <div class="copy-toast">
@@ -9,34 +23,6 @@
       <span>Copiado al portapapeles: <strong>{{ copiedToken() }}</strong></span>
     </div>
     }
-
-    <!-- Cabecera del Módulo -->
-    <header class="ds-header">
-      <div class="ds-header-info">
-        <div class="ds-title-row">
-          <h2>🎨 Catálogo Integral de Colores & Tokens OEFA</h2>
-          <span class="ds-version-pill">WCAG 2.2 AA/AAA Verificado</span>
-        </div>
-        <p class="ds-subtitle">
-          Tokens semánticos de color, escalas monocromáticas (tonal ramps 10–99), contrastes normados y guía de
-          aplicación en componentes institucionales.
-        </p>
-      </div>
-
-      <!-- Buscador y estadísticas rápidas -->
-      <div class="ds-controls">
-        <div class="search-box">
-          <i class="bi bi-search search-icon"></i>
-          <input type="text" class="search-input" placeholder="Buscar token, HEX, componente o uso..."
-            [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" />
-          @if (searchQuery()) {
-          <button class="clear-btn" (click)="searchQuery.set('')" title="Limpiar búsqueda">
-            <i class="bi bi-x-circle-fill"></i>
-          </button>
-          }
-        </div>
-      </div>
-    </header>
 
     <!-- Pestañas de Navegación del Catálogo -->
     <nav class="ds-tabs-nav">

@@ -2,21 +2,15 @@
 import { CommonModule } from '@angular/common';
 import { OefaButtonComponent } from '../../shared/components/button/button.component';
 import { ToastService, ToastType } from '../../shared/components/toast/toast.service';
+import { OefaPageLayoutComponent } from '../../shared';
 
 @Component({
   selector: 'app-design-system-toasts',
   standalone: true,
-  imports: [CommonModule, OefaButtonComponent],
+  imports: [CommonModule, OefaButtonComponent, OefaPageLayoutComponent],
   template: `
+  <oefa-page-layout title="Notificaciones Toast Flotantes (Moléculas)" subtitle="Servicio y componente &lt;oefa-toast&gt; para avisos transitorios reactivos bajo WCAG 2.2 aria-live." [fit]="false">
     <div class="ds-container">
-      <div class="ds-header">
-        <div>
-          <h2>🔔 Notificaciones Toast Flotantes (Moléculas)</h2>
-          <p class="subtitle">Servicio y componente &lt;oefa-toast&gt; para avisos transitorios reactivos bajo WCAG 2.2 aria-live.</p>
-        </div>
-        <span class="ds-badge">MOLÉCULA</span>
-      </div>
-
       <div class="card ds-card">
         <div class="card-header">
           <h3>1. Disparadores Interactivos de Notificación</h3>
@@ -119,6 +113,7 @@ this.toastService.setDefaultDuration(4000);</pre>
         </div>
       </div>
     </div>
+</oefa-page-layout>
   `,
   styles: [`
     .ds-container { display: flex; flex-direction: column; gap: 24px; }

@@ -3,7 +3,11 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OefaFormFieldComponent } from '../../shared/components/form-field/form-field.component';
 import { OefaDatePickerComponent } from '../../shared/components/date-picker/date-picker.component';
+import { OefaDateRangePickerComponent, OefaDateRange } from '../../shared/components/date-range-picker/date-range-picker.component';
 import { OefaCollapsibleComponent } from '../../shared/components/collapsible/collapsible.component';
+import { OefaCheckboxComponent } from '../../shared/components/checkbox/checkbox.component';
+import { OefaRadioComponent } from '../../shared/components/radio/radio.component';
+import { OefaPageLayoutComponent } from '../../shared';
 
 @Component({
   selector: 'app-design-system-inputs',
@@ -13,23 +17,20 @@ import { OefaCollapsibleComponent } from '../../shared/components/collapsible/co
     FormsModule,
     OefaFormFieldComponent,
     OefaDatePickerComponent,
-    OefaCollapsibleComponent
+    OefaDateRangePickerComponent,
+    OefaCollapsibleComponent,
+    OefaCheckboxComponent,
+    OefaRadioComponent,
+    OefaPageLayoutComponent
   ],
   template: `
+  <oefa-page-layout title="Campos de Formulario e Inputs (Átomos)" subtitle="Componentes y campos elementales para formularios institucionales bajo estándar WCAG 2.2." [fit]="false">
     <div class="ds-container">
-      <div class="ds-header">
-        <div>
-          <h2>📝 Campos de Formulario e Inputs (Átomos)</h2>
-          <p class="subtitle">Componentes y campos elementales para formularios institucionales bajo estándar WCAG 2.2.</p>
-        </div>
-        <span class="ds-badge">ÁTOMO</span>
-      </div>
-
       <!-- Sección 1: Componente Reutilizable oefa-form-field y oefa-date-picker -->
       <div class="card ds-card">
         <div class="card-header">
-          <h3>1. Insumos con &lt;oefa-form-field&gt; y &lt;oefa-date-picker&gt;</h3>
-          <span class="text-muted">Encapsula la estructura accesible de formularios: label, asterisco de requerido, proyección de control y selector de fecha propio OEFA.</span>
+          <h3>1. Insumos con &lt;oefa-form-field&gt;, &lt;oefa-date-picker&gt; y &lt;oefa-date-range-picker&gt;</h3>
+          <span class="text-muted">Encapsula la estructura accesible de formularios: label, asterisco de requerido, proyección de control y selectores de fecha y rango propios OEFA.</span>
         </div>
         <div class="card-body">
           <div class="form-grid">
@@ -60,6 +61,12 @@ import { OefaCollapsibleComponent } from '../../shared/components/collapsible/co
               [disabled]="true"
               [(ngModel)]="fechaLimite"
               placeholder="DD/MM/AAAA" />
+
+            <oefa-date-range-picker
+              label="Periodo de Ejecución"
+              [required]="true"
+              [(ngModel)]="periodoEjecucion"
+              placeholder="DD/MM/AAAA — DD/MM/AAAA" />
 
             <oefa-form-field label="Filtro Rápido en Tabla" help="Variante compacta para toolbars">
               <select class="form-select-sm">
@@ -130,20 +137,54 @@ import { OefaCollapsibleComponent } from '../../shared/components/collapsible/co
           </div>
 
           <div class="selection-controls-section">
-            <label class="form-label controls-title">Controles de Selección (Checkbox &amp; Radio):</label>
-            <div class="control-row">
-              <label class="control-label">
-                <input type="checkbox" checked /> Notificación automática por correo
-              </label>
-              <label class="control-label">
-                <input type="checkbox" /> Requerir firma digital del informe
-              </label>
-              <label class="control-label">
-                <input type="radio" name="ds-radio" checked /> Orden de Servicio
-              </label>
-              <label class="control-label">
-                <input type="radio" name="ds-radio" /> Orden de Compra
-              </label>
+            <div class="selection-groups-grid">
+              <!-- Bloque Checkbox -->
+              <div class="selection-group-box">
+                <span class="group-heading">Casillas de Verificación (<code>&lt;oefa-checkbox&gt;</code> — Selección múltiple)</span>
+                <div class="control-stack">
+                  <oefa-checkbox
+                    label="Notificación automática por correo"
+                    [(ngModel)]="notificarCorreo">
+                  </oefa-checkbox>
+                  <oefa-checkbox
+                    label="Requerir firma digital del informe"
+                    [(ngModel)]="firmaDigital">
+                  </oefa-checkbox>
+                  <oefa-checkbox
+                    variant="card"
+                    label="Modo Card (Checkbox)"
+                    description="Ideal para consentimientos u opciones con texto explicativo."
+                    [(ngModel)]="aceptaTerminos">
+                  </oefa-checkbox>
+                </div>
+              </div>
+
+              <!-- Bloque Radio -->
+              <div class="selection-group-box">
+                <span class="group-heading">Botones de Radio (<code>&lt;oefa-radio&gt;</code> — Selección única)</span>
+                <div class="control-stack">
+                  <oefa-radio
+                    name="ds-radio-std"
+                    value="OS"
+                    label="Orden de Servicio"
+                    [(ngModel)]="tipoOrden">
+                  </oefa-radio>
+                  <oefa-radio
+                    name="ds-radio-std"
+                    value="OC"
+                    label="Orden de Compra"
+                    [(ngModel)]="tipoOrden">
+                  </oefa-radio>
+                  <oefa-radio
+                    variant="card"
+                    name="ds-radio-card"
+                    value="VIRTUAL"
+                    label="Modo Card (Radio)"
+                    description="Selección destacada con soporte completo de teclado y ngModel."
+                    [(ngModel)]="modalidadEntrega">
+                  </oefa-radio>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -193,7 +234,39 @@ import { OefaCollapsibleComponent } from '../../shared/components/collapsible/co
           </oefa-collapsible>
         </div>
       </div>
+
+      <!-- Sección 4: Guía rápida para el programador -->
+      <div class="card ds-card">
+        <div class="card-header">
+          <h3>4. Indicaciones de Implementación para el Programador</h3>
+          <span class="text-muted">Todos los controles implementan <code>ControlValueAccessor</code> (compatibles con <code>[(ngModel)]</code> y Reactive Forms <code>formControlName</code>).</span>
+        </div>
+        <div class="card-body">
+          <pre class="code-block" ngNonBindable>&lt;!-- 1. Input / Select dentro de &lt;oefa-form-field&gt; --&gt;
+&lt;oefa-form-field label="Área Solicitante" [required]="true" [error]="areaError"&gt;
+  &lt;select class="form-select" [(ngModel)]="areaId"&gt;
+    &#64;for (area of areas(); track area.id) &#123;
+      &lt;option [value]="area.id"&gt;&#123;&#123; area.nombre &#125;&#125;&lt;/option&gt;
+    &#125;
+  &lt;/select&gt;
+&lt;/oefa-form-field&gt;
+
+&lt;!-- 2. Selector de Fecha y Rango de Fechas --&gt;
+&lt;oefa-date-picker label="Fecha" [required]="true" [(ngModel)]="fecha" /&gt;
+&lt;oefa-date-range-picker label="Periodo" [(ngModel)]="rango" /&gt;
+
+&lt;!-- 3. Checkbox y Radio institucionales (variant="standard | card") --&gt;
+&lt;oefa-checkbox label="Aceptar términos" [(ngModel)]="acepta" /&gt;
+&lt;oefa-radio name="tipo" value="OS" label="Orden de Servicio" [(ngModel)]="tipo" /&gt;
+
+&lt;!-- 4. Divulgación Progresiva --&gt;
+&lt;oefa-collapsible title="Datos Adicionales" badge="OPCIONAL" variant="dashed"&gt;
+  ...
+&lt;/oefa-collapsible&gt;</pre>
+        </div>
+      </div>
     </div>
+                </oefa-page-layout>
   `,
   styles: [`
     .ds-container { display: flex; flex-direction: column; gap: 24px; }
@@ -211,15 +284,25 @@ import { OefaCollapsibleComponent } from '../../shared/components/collapsible/co
     .textarea-wrapper { margin-top: 20px; }
     .selection-controls-section { margin-top: 20px; }
     .controls-title { display: block; margin-bottom: 8px; }
-    .control-row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+    .selection-groups-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .selection-group-box { padding: 16px; border: 1px solid var(--oefa-border-color); border-radius: var(--oefa-radius-md); background: var(--oefa-surface-subtle); display: flex; flex-direction: column; gap: 12px; }
+    .group-heading { font-size: 0.8125rem; font-weight: 700; color: var(--oefa-text-primary); }
+    .control-stack { display: flex; flex-direction: column; gap: 10px; }
     .control-label { display: flex; gap: 8px; align-items: center; cursor: pointer; font-size: 0.875rem; color: var(--oefa-text-primary); }
     .collapsible-body { display: flex; flex-direction: column; gap: 16px; }
+    .code-block { background: var(--oefa-surface-subtle); border: 1px solid var(--oefa-border-color); border-radius: var(--oefa-radius-md); padding: 14px 18px; font-family: var(--oefa-font-mono, monospace); font-size: 0.8125rem; color: var(--oefa-text-primary); margin: 0; overflow-x: auto; }
   `]
 })
 export class DesignSystemInputsComponent {
   fechaNotificacion = '2026-01-08';
   fechaLimite = '2026-03-15';
+  periodoEjecucion: OefaDateRange = { start: '2026-01-01', end: '2026-03-31' };
   showPassword = false;
+  notificarCorreo = true;
+  firmaDigital = false;
+  aceptaTerminos = true;
+  tipoOrden = 'OS';
+  modalidadEntrega = 'VIRTUAL';
 }
 
 

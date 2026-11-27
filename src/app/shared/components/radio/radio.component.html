@@ -1,0 +1,50 @@
+<label
+  [for]="inputId"
+  class="oefa-radio"
+  [class.oefa-radio-card]="variant === 'card'"
+  [class.oefa-radio-checked]="isChecked"
+  [class.oefa-radio-disabled]="disabled"
+  [class.oefa-radio-sm]="size === 'sm'"
+  [class.oefa-radio-md]="size === 'md'"
+  [class.oefa-radio-lg]="size === 'lg'"
+  (click)="select($event)"
+>
+  <span class="oefa-radio-control">
+    <input
+      type="radio"
+      [id]="inputId"
+      [name]="name || null"
+      [value]="value"
+      [checked]="isChecked"
+      [disabled]="disabled"
+      [required]="required"
+      class="sr-only"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+      (keydown)="onKeyDown($event)"
+      tabindex="0"
+      [attr.aria-checked]="isChecked"
+      [attr.aria-label]="label ? null : 'Opción de selección única'"
+    />
+    <span class="oefa-radio-box" [class.oefa-radio-focused]="focused" aria-hidden="true">
+      <span class="oefa-radio-bullet"></span>
+    </span>
+  </span>
+
+  @if (label || description) {
+    <span class="oefa-radio-label-group">
+      @if (label) {
+        <span class="oefa-radio-label">
+          {{ label }}
+          @if (required) {
+            <span class="oefa-radio-required" aria-hidden="true">*</span>
+          }
+        </span>
+      }
+      @if (description) {
+        <span class="oefa-radio-description">{{ description }}</span>
+      }
+    </span>
+  }
+</label>
+

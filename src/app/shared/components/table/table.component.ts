@@ -1,4 +1,14 @@
-import { Component, Input, Output, EventEmitter, signal } from '@angular/core';
+import {
+  Component,
+  ContentChild,
+  EventEmitter,
+  Input,
+  OnChanges,
+  Output,
+  SimpleChanges,
+  TemplateRef,
+  signal
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OefaSkeletonComponent } from '../skeleton/skeleton.component';
 import { OefaEmptyStateComponent } from '../empty-state/empty-state.component';
@@ -12,6 +22,8 @@ export interface TableColumn<T = any> {
   width?: string;
   type?: 'text' | 'badge' | 'mono' | 'currency' | 'date';
   formatter?: (value: any, row: T) => string;
+  rowSpan?: (row: T, index: number, data: T[]) => number;
+  cellClass?: string;
 }
 
 export type SortDirection = 'asc' | 'desc' | null;
@@ -20,8 +32,9 @@ export type TableDensity = 'default' | 'compact' | 'comfortable';
 /**
  * Componente Organismo para Tablas de Datos Institucionales del OEFA.
  * Soporta ordenamiento por columnas, loading skeleton, estados vacíos,
- * densidades adaptables (incluyendo modo matriz compacto), rayado (striped)
- * y bordes de cuadrícula (bordered).
+ * densidades adaptables (incluyendo modo matriz compacto), rayado (striped),
+ * bordes de cuadrícula (bordered), celdas agrupadas (rowSpan), plantillas de celda
+ * y filas desplegables (expandable).
  */
 @Component({
   selector: 'oefa-table',
@@ -30,7 +43,7 @@ export type TableDensity = 'default' | 'compact' | 'comfortable';
   templateUrl: './table.component.html',
   styleUrl: './table.component.scss'
 })
-export class OefaTableComponent {
+export class OefaTableComponent implements OnChanges {
   @Input({ required: true }) columns: TableColumn[] = [];
   @Input() data: any[] = [];
   @Input() loading: boolean = false;
@@ -42,12 +55,24 @@ export class OefaTableComponent {
   @Input() striped: boolean = false;
   @Input() bordered: boolean = false;
   @Input() stickyHeader: boolean = false;
+  @Input() expandable: boolean = false;
+  @Input() expandedRowIndices: number[] = [];
+  @Input() cellTemplates: Record<string, TemplateRef<any>> = {};
+
+  @ContentChild('expandedRow') expandedRowTemplate?: TemplateRef<{ $implicit: any; index: number }>;
 
   @Output() rowClick = new EventEmitter<any>();
   @Output() sortChange = new EventEmitter<{ key: string; direction: 'asc' | 'desc' }>();
 
   sortColumn = signal<string | null>(null);
   sortDirection = signal<SortDirection>(null);
+  expandedRows = signal<Set<number>>(new Set());
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['expandedRowIndices']) {
+      this.expandedRows.set(new Set(this.expandedRowIndices));
+    }
+  }
 
   onHeaderClick(col: TableColumn) {
     if (!col.sortable) return;
@@ -62,10 +87,38 @@ export class OefaTableComponent {
     this.sortChange.emit({ key: col.key, direction: newDir });
   }
 
-  onRowClick(row: any) {
+  onRowClick(row: any, index: number) {
+    if (this.expandable) {
+      this.toggleExpand(index);
+    }
     if (this.rowClickable) {
       this.rowClick.emit(row);
     }
+  }
+
+  toggleExpand(index: number, event?: Event): void {
+    event?.stopPropagation();
+    this.expandedRows.update((prev) => {
+      const next = new Set(prev);
+      if (next.has(index)) {
+        next.delete(index);
+      } else {
+        next.add(index);
+      }
+      return next;
+    });
+  }
+
+  isExpanded(index: number): boolean {
+    return this.expandedRows().has(index);
+  }
+
+  getRowSpan(col: TableColumn, row: any, index: number): number {
+    return col.rowSpan ? col.rowSpan(row, index, this.data) : 1;
+  }
+
+  get totalColumns(): number {
+    return this.columns.length + (this.expandable ? 1 : 0);
   }
 
   get dummySkeletonRows(): number[] {

@@ -1,18 +1,19 @@
-<span
+<button
+  #triggerRef
+  type="button"
   class="oefa-info-tooltip"
-  [class.size-sm]="size === 'sm'"
-  [class.size-md]="size === 'md'"
-  tabindex="0"
-  role="button"
-  [attr.aria-label]="ariaLabel ? ariaLabel + ': ' + text : text"
-  (mouseenter)="showTooltip()"
-  (mouseleave)="hideTooltip()"
-  (focus)="showTooltip()"
-  (blur)="hideTooltip()"
+  [class.size-sm]="size() === 'sm'"
+  [class.size-md]="size() === 'md'"
+  [attr.interestfor]="tooltipId"
+  [attr.popovertarget]="tooltipId"
+  popovertargetaction="show"
+  [attr.aria-label]="ariaLabel() || 'Más información'"
+  [attr.aria-expanded]="isOpen()"
+  (mouseenter)="onTriggerMouseEnter()"
+  (mouseleave)="onTriggerMouseLeave()"
+  (focusin)="onTriggerFocusIn()"
+  (focusout)="onTriggerFocusOut($event)"
   (click)="$event.stopPropagation()"
-  (keydown.enter)="$event.stopPropagation()"
-  (keydown.space)="$event.stopPropagation()"
-  (keydown.escape)="hideTooltip()"
 >
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -29,4 +30,25 @@
     <line x1="12" y1="16" x2="12" y2="12"></line>
     <line x1="12" y1="8" x2="12.01" y2="8"></line>
   </svg>
-</span>
+</button>
+
+<div
+  #tooltipRef
+  [id]="tooltipId"
+  [attr.popover]="popoverMode"
+  role="tooltip"
+  class="oefa-floating-tooltip"
+  [attr.data-position]="position()"
+  (toggle)="onPopoverToggle($event)"
+  (mouseenter)="onTooltipMouseEnter()"
+  (mouseleave)="onTooltipMouseLeave()"
+>
+  <span class="floating-tooltip-text">
+    @if (text()) {
+      {{ text() }}
+    } @else {
+      <ng-content></ng-content>
+    }
+  </span>
+  <span class="floating-tooltip-arrow" aria-hidden="true"></span>
+</div>

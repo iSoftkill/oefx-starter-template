@@ -9,16 +9,8 @@ import { OefaPageLayoutComponent } from '../../shared/components/page-layout/pag
   standalone: true,
   imports: [CommonModule, OefaStatusBadgeComponent, OefaChipComponent, OefaPageLayoutComponent],
   template: `
-    <oefa-page-layout title="🔤 Tipografía e Identidad Escrita" subtitle="Fuentes corporativas autorizadas, jerarquía de escala WCAG 2.2 y casos de uso en componentes OEFA." [fit]="false">
+    <oefa-page-layout title="Tipografía e Identidad Escrita" subtitle="Fuentes corporativas autorizadas, jerarquía de escala WCAG 2.2 y casos de uso en componentes OEFA." [fit]="false">
     <div class="ds-container">
-      <div class="ds-header">
-        <div>
-          <h2>🔤 Tipografía e Identidad Escrita</h2>
-          <p class="subtitle">Fuentes corporativas autorizadas, jerarquía de escala WCAG 2.2 y casos de uso en componentes OEFA.</p>
-        </div>
-        <span class="ds-badge">SISTEMA DE DISEÑO OEFA</span>
-      </div>
-
       <!-- Sección 1: Familias Tipográficas -->
       <div class="card ds-card">
         <div class="card-header">
@@ -310,6 +302,16 @@ import { OefaPageLayoutComponent } from '../../shared/components/page-layout/pag
     </oefa-page-layout>
   `,
   styles: [`
+
+  :host {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      height: 100%;
+      width: 100%;
+    }
+    
     .guidelines-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));

@@ -58,6 +58,12 @@
     left: 0;
     right: auto;
   }
+
+  &.dropup {
+    top: auto;
+    bottom: calc(100% + 6px);
+    animation: dropupPop var(--oefa-duration-short-4, 200ms) var(--oefa-ease-emphasized-decel, cubic-bezier(0.05, 0.7, 0.1, 1));
+  }
 }
 
 /* Soporte y normalización de items dentro del ng-content */
@@ -75,7 +81,7 @@
   text-align: left;
   cursor: pointer;
   transition: background-color var(--oefa-duration-short, 150ms) var(--oefa-ease-standard, ease),
-              color var(--oefa-duration-short, 150ms) var(--oefa-ease-standard, ease);
+    color var(--oefa-duration-short, 150ms) var(--oefa-ease-standard, ease);
   white-space: nowrap;
 
   &:hover {
@@ -89,7 +95,7 @@
   }
 
   &.text-danger {
-    color: var(--oefa-error-ui-safe, var(--oefa-error-root));
+    color: var(--oefa-error-root, var(--oefa-error-root));
 
     &:hover {
       background-color: var(--oefa-error-container);
@@ -158,7 +164,7 @@
   user-select: none;
   box-sizing: border-box;
   transition: background-color var(--oefa-duration-short, 150ms) var(--oefa-ease-standard, ease),
-              color var(--oefa-duration-short, 150ms) var(--oefa-ease-standard, ease);
+    color var(--oefa-duration-short, 150ms) var(--oefa-ease-standard, ease);
 
   input[type="checkbox"] {
     accent-color: var(--oefa-primary-root);
@@ -184,6 +190,19 @@
     opacity: 0;
     transform: translateY(-6px) scale(0.98);
   }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dropupPop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -191,7 +210,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dropdown-menu, ::ng-deep .dropdown-item {
+
+  .dropdown-menu,
+  ::ng-deep .dropdown-item {
     animation: none !important;
     transition: none !important;
   }

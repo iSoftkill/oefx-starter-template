@@ -2,21 +2,15 @@ import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OefaButtonComponent } from '../../shared/components/button/button.component';
 import { OefaBentoKpiTileComponent } from '../../shared/components/bento-kpi-tile/bento-kpi-tile.component';
+import { OefaPageLayoutComponent } from '../../shared';
 
 @Component({
   selector: 'app-design-system-motion',
   standalone: true,
-  imports: [CommonModule, OefaButtonComponent, OefaBentoKpiTileComponent],
+  imports: [CommonModule, OefaButtonComponent, OefaBentoKpiTileComponent, OefaPageLayoutComponent],
   template: `
+<oefa-page-layout title="Motion & Micro-interacciones (Átomos / Fundación)" subtitle="Físicas de animación fluida, desaceleración natural y curvas cúbicas Material 3 Expressive para interfaces OEFA." [fit]="false">
     <div class="ds-container">
-      <div class="ds-header">
-        <div>
-          <h2>⚡ Motion & Micro-interacciones (Átomos / Fundación)</h2>
-          <p class="subtitle">Físicas de animación fluida, desaceleración natural y curvas cúbicas Material 3 Expressive para interfaces OEFA.</p>
-        </div>
-        <span class="ds-badge">SISTEMA DE DISEÑO OEFA</span>
-      </div>
-
       <!-- SECCIÓN 1: Comparador en Vivo -->
       <div class="card ds-card">
         <div class="card-header">
@@ -203,6 +197,7 @@ import { OefaBentoKpiTileComponent } from '../../shared/components/bento-kpi-til
         </div>
       </div>
     </div>
+        </oefa-page-layout>
   `,
   styles: [`
     .ds-container {

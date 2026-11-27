@@ -8,6 +8,7 @@ import { OefaStatusBadgeComponent } from '../../shared/components/status-badge/s
 import { OefaAlertComponent } from '../../shared/components/alert/alert.component';
 import { OefaBentoKpiTileComponent } from '../../shared/components/bento-kpi-tile/bento-kpi-tile.component';
 import { OefaPageLayoutComponent } from '../../shared/components/page-layout/page-layout.component';
+import { OefaIconComponent } from '../../shared';
 
 interface ColorToken {
   token: string;
@@ -50,7 +51,8 @@ interface TonalRamp {
     OefaStatusBadgeComponent,
     OefaAlertComponent,
     OefaBentoKpiTileComponent,
-    OefaPageLayoutComponent
+    OefaPageLayoutComponent,
+    OefaIconComponent
   ],
   templateUrl: './design-system-colors.component.html',
   styleUrl: './design-system-colors.component.scss'

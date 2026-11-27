@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OefaIconComponent } from '../../shared/components/icon/icon.component';
+import { OefaAppLauncherComponent, OefaPageLayoutComponent } from '../../shared';
 
 interface CatalogIcon {
   name: string;
@@ -11,17 +12,10 @@ interface CatalogIcon {
 @Component({
   selector: 'app-design-system-icons',
   standalone: true,
-  imports: [CommonModule, OefaIconComponent],
+  imports: [CommonModule, OefaIconComponent, OefaAppLauncherComponent, OefaPageLayoutComponent],
   template: `
+  <oefa-page-layout title="Iconos y Componente Global &lt;oefa-icon&gt;" subtitle="Componente angular reutilizable, escala de tamaños semánticos y catálogo SVG vectorial con accesibilidad integrada." [fit]="false">
     <div class="ds-container">
-      <div class="ds-header">
-        <div>
-          <h2>✨ Catálogo de Iconos y Componente Global &lt;oefa-icon&gt;</h2>
-          <p class="subtitle">Componente angular reutilizable, escala de tamaños semánticos y catálogo SVG vectorial con accesibilidad integrada.</p>
-        </div>
-        <span class="ds-badge">SISTEMA DE DISEÑO OEFA</span>
-      </div>
-
       <!-- Sección 1: Componente Global <oefa-icon> y Modos de Uso -->
       <div class="card ds-card">
         <div class="card-header">
@@ -114,7 +108,7 @@ interface CatalogIcon {
                 </div>
 
                 <div class="color-item">
-                  <div class="icon-bubble" style="color: var(--oefa-error-ui-safe);">
+                  <div class="icon-bubble" style="color: var( --oefa-error-root);">
                     <oefa-icon name="close" size="lg" />
                   </div>
                   <span>Error</span>
@@ -135,30 +129,38 @@ interface CatalogIcon {
             <h4>Modos de Implementación</h4>
             <div class="code-examples-grid">
               <div class="code-col">
-                <strong>1. Por Nombre del Catálogo (Recomendado)</strong>
-                <pre class="code-block">&lt;!-- Sizing semántico automático --&gt;
-&lt;oefa-icon name="factory" size="lg" /&gt;
+                <strong>1. Importación y Uso por Catálogo</strong>
+                <pre class="code-block">// En tu componente standalone (.ts)
+import &#123; OefaIconComponent &#125; from '../../shared';
 
-&lt;!-- Con token de color y tamaño sm --&gt;
-&lt;oefa-icon name="close" size="sm" color="var(--oefa-error-ui-safe)" /&gt;</pre>
+&#64;Component(&#123;
+  standalone: true,
+  imports: [OefaIconComponent]
+&#125;)
+
+&lt;!-- En el template (.html): tamaño semántico o px --&gt;
+&lt;oefa-icon name="factory" size="lg" /&gt;
+&lt;oefa-icon name="search" [size]="16" /&gt;</pre>
               </div>
 
               <div class="code-col">
-                <strong>2. Proyección de SVG Personalizado</strong>
-                <pre class="code-block">&lt;!-- Proyecta SVG externo manteniendo tamaño y tokens --&gt;
-&lt;oefa-icon size="md" color="var(--oefa-primary-root)"&gt;
-  &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor"&gt;
-    &lt;circle cx="12" cy="12" r="10" /&gt;
-  &lt;/svg&gt;
-&lt;/oefa-icon&gt;</pre>
+                <strong>2. Color y Grosor de Trazo (Inputs)</strong>
+                <pre class="code-block">&lt;!-- Con token de color o herencia (currentColor) --&gt;
+&lt;oefa-icon name="close" size="sm" color="var( --oefa-error-root)" /&gt;
+
+&lt;!-- Ajustando el trazo SVG (default: 2) --&gt;
+&lt;oefa-icon name="check" size="md" [strokeWidth]="1.5" /&gt;
+
+&lt;!-- Nota: el componente renderiza iconos por name="..."
+     desde icon.component.html (no usa ng-content) --&gt;</pre>
               </div>
 
               <div class="code-col">
                 <strong>3. Accesibilidad WCAG 2.2</strong>
-                <pre class="code-block">&lt;!-- Decorativo (default: aria-hidden="true") --&gt;
+                <pre class="code-block">&lt;!-- Decorativo (default: ariaHidden="true") --&gt;
 &lt;oefa-icon name="leaf" size="md" /&gt;
 
-&lt;!-- Informativo o interactivo con label accesible --&gt;
+&lt;!-- Informativo: asigna role="img" y quita aria-hidden --&gt;
 &lt;oefa-icon name="close" size="sm" ariaLabel="Cerrar modal" /&gt;</pre>
               </div>
             </div>
@@ -201,7 +203,7 @@ interface CatalogIcon {
               </div>
               <div class="rule-info">
                 <strong>16px (sm) — Botones / Chips / Acciones</strong>
-                <span class="token-code">stroke-width="2"</span>
+                <span class="token-code">[strokeWidth]="2"</span>
                 <p>Dentro de botones (<code>.btn</code>), chips semánticos, celdas de tabla y micro-acciones.</p>
               </div>
             </div>
@@ -212,7 +214,7 @@ interface CatalogIcon {
               </div>
               <div class="rule-info">
                 <strong>20px (md) — Controles / Formularios / Cards</strong>
-                <span class="token-code">stroke-width="2"</span>
+                <span class="token-code">[strokeWidth]="2"</span>
                 <p>Tamaño base predeterminado para inputs, dropdowns, listas e ítems navegables.</p>
               </div>
             </div>
@@ -223,7 +225,7 @@ interface CatalogIcon {
               </div>
               <div class="rule-info">
                 <strong>24px (lg) — Bento Tiles / Cabeceras</strong>
-                <span class="token-code">stroke-width="2"</span>
+                <span class="token-code">[strokeWidth]="2"</span>
                 <p>Métricas clave, Bento KPI Tiles y cabeceras principales de módulos institucionales.</p>
               </div>
             </div>
@@ -231,6 +233,7 @@ interface CatalogIcon {
         </div>
       </div>
     </div>
+          </oefa-page-layout>
   `,
   styles: [`
     .ds-container { display: flex; flex-direction: column; gap: 24px; }
@@ -285,22 +288,59 @@ export class DesignSystemIconsComponent {
     { name: 'droplets', label: 'Efluentes / Agua', category: 'Supervisión' },
     { name: 'scale', label: 'Legal / Sancionador', category: 'Legal' },
     { name: 'leaf', label: 'Medio Ambiente / Flora', category: 'Ambiental' },
+    { name: 'pickaxe', label: 'Minería / Extracción', category: 'Supervisión' },
+    { name: 'waves', label: 'Recursos Hídricos', category: 'Ambiental' },
+    { name: 'building', label: 'Sede / Institución', category: 'General' },
+    { name: 'globe', label: 'Territorio / Web', category: 'General' },
     { name: 'chart', label: 'Métricas / Reportes', category: 'General' },
     { name: 'close', label: 'Cerrar / Cancelar', category: 'Acciones' },
+    { name: 'x', label: 'Cerrar (alias)', category: 'Acciones' },
     { name: 'check', label: 'Confirmar / Éxito', category: 'Acciones' },
+    { name: 'check-circle', label: 'Validado / Completo', category: 'Feedback' },
     { name: 'search', label: 'Buscador General', category: 'Navegación' },
     { name: 'alert', label: 'Alerta / Advertencia', category: 'Feedback' },
     { name: 'info', label: 'Información / Ayuda', category: 'Feedback' },
     { name: 'calendar', label: 'Fechas / Plazos', category: 'General' },
     { name: 'plus', label: 'Nuevo / Agregar', category: 'Acciones' },
+    { name: 'edit', label: 'Editar / Modificar', category: 'Acciones' },
+    { name: 'copy', label: 'Copiar', category: 'Acciones' },
+    { name: 'trash', label: 'Eliminar', category: 'Acciones' },
+    { name: 'eye', label: 'Ver / Detalle', category: 'Acciones' },
+    { name: 'download', label: 'Descargar', category: 'Acciones' },
     { name: 'filter', label: 'Filtros Facetados', category: 'Acciones' },
-    { name: 'user', label: 'Usuario / Administrador', category: 'Sistema' },
+    { name: 'sliders', label: 'Ajustes / Parámetros', category: 'Acciones' },
+    { name: 'kebab', label: 'Menú contextual', category: 'Acciones' },
+    { name: 'pause-circle', label: 'Pausar / En espera', category: 'Acciones' },
+    { name: 'star', label: 'Destacado / Favorito', category: 'Acciones' },
+    { name: 'pin', label: 'Fijar', category: 'Acciones' },
+    { name: 'user', label: 'Usuario / Perfil', category: 'Sistema' },
+    { name: 'users', label: 'Usuarios / Equipo', category: 'Sistema' },
     { name: 'folder', label: 'Expediente / Carpeta', category: 'Archivos' },
     { name: 'document', label: 'Acta / Documento', category: 'Archivos' },
-    { name: 'kebab', label: 'Menú contextual', category: 'Acciones' },
+    { name: 'clipboard-check', label: 'Verificación / Checklist', category: 'Archivos' },
+    { name: 'home', label: 'Inicio', category: 'Navegación' },
+    { name: 'menu', label: 'Menú', category: 'Navegación' },
+    { name: 'sidebar', label: 'Panel Lateral', category: 'Navegación' },
+    { name: 'grid', label: 'Cuadrícula / Apps', category: 'Navegación' },
+    { name: 'layers', label: 'Capas / Niveles', category: 'Navegación' },
+    { name: 'layout', label: 'Diseño / Vista', category: 'Navegación' },
+    { name: 'concentric', label: 'Enfoque / Objetivo', category: 'Navegación' },
     { name: 'chevron-down', label: 'Desplegar', category: 'Navegación' },
     { name: 'chevron-right', label: 'Siguiente / Detalle', category: 'Navegación' },
     { name: 'chevron-left', label: 'Retroceder', category: 'Navegación' },
-    { name: 'chevron-up', label: 'Colapsar', category: 'Navegación' }
+    { name: 'arrow-left', label: 'Volver', category: 'Navegación' },
+    { name: 'arrow-right', label: 'Avanzar', category: 'Navegación' },
+    { name: 'sun', label: 'Tema Claro', category: 'Sistema' },
+    { name: 'moon', label: 'Tema Oscuro', category: 'Sistema' },
+    { name: 'bell', label: 'Notificaciones', category: 'Sistema' },
+    { name: 'tag', label: 'Etiqueta / Token', category: 'Sistema' },
+    { name: 'zap', label: 'Rápido / Acción', category: 'Sistema' },
+    { name: 'table', label: 'Tabla de Datos', category: 'Sistema' },
+    { name: 'smartphone', label: 'Móvil / Responsive', category: 'Sistema' },
+    { name: 'code', label: 'Código / Desarrollo', category: 'Sistema' },
+    { name: 'powerbi', label: 'Power BI', category: 'Integraciones' },
+    { name: 'tableau', label: 'Tableau', category: 'Integraciones' },
+    { name: 'looker', label: 'Looker', category: 'Integraciones' },
+    { name: 'qlik', label: 'Qlik', category: 'Integraciones' }
   ];
 }

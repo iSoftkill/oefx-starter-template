@@ -138,3 +138,59 @@
   padding: 32px 16px !important;
   text-align: center;
 }
+
+/* Celdas agrupadas (rowspan > 1) */
+.oefa-table td.grouped-cell {
+  background-color: var(--oefa-surface-subtle);
+  border-right: 2px solid var(--oefa-border-color);
+  vertical-align: top;
+  padding: 8px;
+}
+
+/* Filas desplegables (expandable) */
+.oefa-table th.expand-col,
+.oefa-table td.expand-col {
+  width: 40px;
+  text-align: center;
+  padding-left: 10px;
+  padding-right: 6px;
+}
+
+.expand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  border-radius: var(--oefa-radius-sm, 6px);
+  color: var(--oefa-text-secondary);
+  cursor: pointer;
+  transition: background-color var(--oefa-duration-short, 150ms) ease, color var(--oefa-duration-short, 150ms) ease;
+
+  &:hover {
+    background-color: var(--oefa-surface-muted);
+    color: var(--oefa-primary-root);
+  }
+}
+
+.chevron-icon {
+  transition: transform var(--oefa-duration-short, 150ms) ease;
+
+  &.rotated {
+    transform: rotate(90deg);
+  }
+}
+
+.oefa-table tbody tr.row-expanded {
+  background-color: var(--oefa-surface-submenu, var(--oefa-surface-subtle));
+}
+
+.oefa-table tbody tr.expanded-detail-row:hover {
+  background-color: transparent;
+}
+
+.oefa-table td.expanded-detail-cell {
+  padding: 14px 16px;
+  background-color: var(--oefa-surface-subtle);
+}

@@ -23,7 +23,7 @@
 }
 
 .required-star {
-  color: var(--oefa-error-ui-safe, #dc2626);
+  color: var(--oefa-error-root, #dc2626);
   margin-left: 2px;
 }
 
@@ -114,8 +114,15 @@
 }
 
 @keyframes dropdownFadeIn {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Presets Rápidos */
@@ -338,7 +345,7 @@
 
 /* Errores y Deshabilitado */
 .has-error .range-input-box {
-  border-color: var(--oefa-error-ui-safe, #dc2626);
+  border-color: var(--oefa-error-root, #dc2626);
 
   &.active {
     box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
@@ -347,7 +354,7 @@
 
 .date-range-error {
   font-size: 0.75rem;
-  color: var(--oefa-error-ui-safe, #dc2626);
+  color: var(--oefa-error-root, #dc2626);
   font-weight: 500;
 }
 

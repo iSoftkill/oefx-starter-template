@@ -679,7 +679,7 @@ export type SidebarSimMode = 'pinned' | 'floating' | 'hidden';
 
       &.active {
         background-color: var(--oefa-primary-container);
-        color: var(--oefa-primary-root);
+        color: var(--oefa-primary-on-container);
         font-weight: 600;
       }
     }

@@ -27,6 +27,7 @@ import { OefaSkeletonComponent } from '../../shared/components/skeleton/skeleton
 import { OefaSpinnerComponent } from '../../shared/components/spinner/spinner.component';
 import { OefaAppLauncherComponent } from '../../shared/components/app-launcher/app-launcher.component';
 import { UserMenuComponent } from '../../shared/components/user-menu/user-menu.component';
+import { OefaPageLayoutComponent } from '../../shared';
 
 @Component({
   selector: 'app-design-system-executive-pdf',
@@ -34,7 +35,7 @@ import { UserMenuComponent } from '../../shared/components/user-menu/user-menu.c
   imports: [
     CommonModule,
     FormsModule,
-    OefaButtonComponent, 
+    OefaButtonComponent,
     OefaIconButtonComponent,
     OefaIconComponent,
     OefaStatusBadgeComponent,
@@ -59,7 +60,8 @@ import { UserMenuComponent } from '../../shared/components/user-menu/user-menu.c
     OefaSkeletonComponent,
     OefaSpinnerComponent,
     OefaAppLauncherComponent,
-    UserMenuComponent
+    UserMenuComponent,
+    OefaPageLayoutComponent
   ],
   templateUrl: './design-system-executive-pdf.component.html',
   styleUrls: ['./design-system-executive-pdf.component.scss']
@@ -173,12 +175,12 @@ export class DesignSystemExecutivePdfComponent {
     { key: 'code', header: 'N° Orden', width: '135px', type: 'mono', sortable: true },
     { key: 'provider', header: 'Proveedor / Razón Social', sortable: true },
     { key: 'emissionDate', header: 'Fecha Emisión', width: '120px', type: 'date', sortable: true },
-    { 
-      key: 'amount', 
-      header: 'Monto Total', 
-      width: '130px', 
-      align: 'right', 
-      type: 'currency', 
+    {
+      key: 'amount',
+      header: 'Monto Total',
+      width: '130px',
+      align: 'right',
+      type: 'currency',
       sortable: true,
       formatter: (val: number) => 'S/ ' + val.toLocaleString('es-PE', { minimumFractionDigits: 2 })
     },

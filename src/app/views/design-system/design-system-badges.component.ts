@@ -1,17 +1,18 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { OefaStatusBadgeComponent } from '../../shared/components/status-badge/status-badge.component';
+import { OefaPageLayoutComponent } from '../../shared';
 
 @Component({
   selector: 'app-design-system-badges',
   standalone: true,
-  imports: [CommonModule, OefaStatusBadgeComponent],
+  imports: [CommonModule, RouterLink, OefaStatusBadgeComponent, OefaPageLayoutComponent],
   template: `
+  <oefa-page-layout title="Tags de Estado Transaccional (Átomos)" subtitle="Etiquetas de texto con color semántico para los 6 estados universales OEFA. Accesibilidad WCAG 2.2 AA verificada." [fit]="false">
     <div class="ds-container">
       <div class="ds-header">
         <div>
-          <h2>🏷️ Tags de Estado Transaccional (Átomos)</h2>
-          <p class="subtitle">Etiquetas de texto con color semántico para los 6 estados universales OEFA. Accesibilidad WCAG 2.2 AA verificada.</p>
           <p class="taxonomy-note">
             <strong>Nota terminológica:</strong> En sistemas de diseño modernos, un <em>Tag</em> (o Label) es una etiqueta con texto visible que describe el estado de una entidad.
             Un <em>Badge</em> suele ser un contador numérico (ej: "3 notificaciones"). El componente <code>&lt;oefa-status-badge&gt;</code>
@@ -19,7 +20,6 @@ import { OefaStatusBadgeComponent } from '../../shared/components/status-badge/s
             Para puntos indicadores sin texto, ver <a routerLink="/design-system/dot-badge">Puntos Indicadores</a>.
           </p>
         </div>
-        <span class="ds-badge">ÁTOMO</span>
       </div>
 
       <!-- Tarjeta 1: 6 Estados Universales -->
@@ -105,19 +105,30 @@ import { OefaStatusBadgeComponent } from '../../shared/components/status-badge/s
       <div class="card ds-card">
         <div class="card-header">
           <h3>3. Especificación de Uso y API</h3>
-          <span class="text-muted">Mapeo automático de estados del backend, clase explícita o label personalizado.</span>
+          <span class="text-muted">Importación standalone, mapeo automático de estados, clase explícita o label personalizado.</span>
         </div>
         <div class="card-body">
-          <pre class="code-block">&lt;!-- Mapeo automático desde el modelo --&gt;
+          <pre class="code-block">// 1. Importación en componente standalone (.ts)
+import &#123; OefaStatusBadgeComponent &#125; from '../../shared';
+
+&#64;Component(&#123;
+  standalone: true,
+  imports: [OefaStatusBadgeComponent]
+&#125;)
+
+&lt;!-- 2. Mapeo automático desde el modelo (status.utils.ts) --&gt;
 &lt;oefa-status-badge [status]="order.status" /&gt;
 
-&lt;!-- Con punto semántico WCAG (recomendado) --&gt;
+&lt;!-- 3. Con punto semántico WCAG (recomendado) --&gt;
 &lt;oefa-status-badge [status]="order.status" [dot]="true" /&gt;
 
-&lt;!-- Clase explícita (sin mapeo) --&gt;
+&lt;!-- 4. Mapeo por status con texto personalizado --&gt;
+&lt;oefa-status-badge status="OBSERVADO" label="Obs x 2" [dot]="true" /&gt;
+
+&lt;!-- 5. Clase explícita (sobreescribe el mapeo automático) --&gt;
 &lt;oefa-status-badge badgeClass="error" label="RECHAZADO" /&gt;
 
-&lt;!-- Compacto para tablas densas --&gt;
+&lt;!-- 6. Compacto para tablas densas --&gt;
 &lt;oefa-status-badge [status]="item.status" size="sm" [dot]="true" /&gt;
 
 &lt;!-- Para puntos indicadores sin texto, usar: --&gt;
@@ -125,6 +136,7 @@ import { OefaStatusBadgeComponent } from '../../shared/components/status-badge/s
         </div>
       </div>
     </div>
+</oefa-page-layout>
   `,
   styles: [`
     .ds-container { display: flex; flex-direction: column; gap: 24px; }
@@ -171,4 +183,4 @@ import { OefaStatusBadgeComponent } from '../../shared/components/status-badge/s
     }
   `]
 })
-export class DesignSystemBadgesComponent {}
+export class DesignSystemBadgesComponent { }

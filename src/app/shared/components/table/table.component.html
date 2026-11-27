@@ -1,4 +1,4 @@
-<div 
+<div
   class="oefa-table-container"
   [class.density-compact]="density === 'compact'"
   [class.density-comfortable]="density === 'comfortable'"
@@ -7,8 +7,11 @@
   <table class="oefa-table" role="table">
     <thead [class.sticky-th]="stickyHeader">
       <tr>
+        @if (expandable) {
+          <th class="expand-col" aria-label="Expandir fila"></th>
+        }
         @for (col of columns; track col.key) {
-          <th 
+          <th
             [style.width]="col.width || 'auto'"
             [style.text-align]="col.align || 'left'"
             [class.sortable]="col.sortable"
@@ -44,6 +47,9 @@
       @if (loading) {
         @for (item of dummySkeletonRows; track $index) {
           <tr class="skeleton-tr">
+            @if (expandable) {
+              <td><oefa-skeleton variant="text" width="16px" height="16px"></oefa-skeleton></td>
+            }
             @for (col of columns; track col.key) {
               <td>
                 <oefa-skeleton variant="text" width="80%" height="16px"></oefa-skeleton>
@@ -52,30 +58,76 @@
           </tr>
         }
       } @else if (data.length > 0) {
-        @for (row of data; track $index) {
-          <tr 
-            [class.clickable]="rowClickable" 
-            (click)="onRowClick(row)"
+        @for (row of data; track $index; let rowIdx = $index) {
+          <tr
+            [class.clickable]="rowClickable || expandable"
+            [class.row-expanded]="expandable && isExpanded(rowIdx)"
+            (click)="onRowClick(row, rowIdx)"
           >
-            @for (col of columns; track col.key) {
-              <td 
-                [style.text-align]="col.align || 'left'"
-                [class.font-mono]="col.type === 'mono' || col.type === 'currency' || col.type === 'date'"
-                [class.font-semibold]="col.type === 'currency'">
-                @if (col.type === 'badge') {
-                  <oefa-status-badge [status]="row[col.key]"></oefa-status-badge>
-                } @else if (col.formatter) {
-                  {{ col.formatter(row[col.key], row) }}
-                } @else {
-                  {{ row[col.key] !== undefined && row[col.key] !== null ? row[col.key] : '-' }}
-                }
+            @if (expandable) {
+              <td class="expand-col">
+                <button
+                  type="button"
+                  class="expand-btn"
+                  [attr.aria-expanded]="isExpanded(rowIdx)"
+                  aria-label="Mostrar u ocultar detalle"
+                  (click)="toggleExpand(rowIdx, $event)"
+                >
+                  <svg
+                    class="chevron-icon"
+                    [class.rotated]="isExpanded(rowIdx)"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </button>
               </td>
             }
+            @for (col of columns; track col.key) {
+              @let span = getRowSpan(col, row, rowIdx);
+              @if (span > 0) {
+                <td
+                  [attr.rowspan]="span > 1 ? span : null"
+                  [style.text-align]="col.align || 'left'"
+                  [class.grouped-cell]="span > 1"
+                  [class.font-mono]="col.type === 'mono' || col.type === 'currency' || col.type === 'date'"
+                  [class.font-semibold]="col.type === 'currency'"
+                  [ngClass]="col.cellClass || ''"
+                >
+                  @if (cellTemplates[col.key]) {
+                    <ng-container
+                      *ngTemplateOutlet="cellTemplates[col.key]; context: { $implicit: row[col.key], row: row, index: rowIdx }"
+                    ></ng-container>
+                  } @else if (col.type === 'badge') {
+                    <oefa-status-badge [status]="row[col.key]"></oefa-status-badge>
+                  } @else if (col.formatter) {
+                    {{ col.formatter(row[col.key], row) }}
+                  } @else {
+                    {{ row[col.key] !== undefined && row[col.key] !== null ? row[col.key] : '-' }}
+                  }
+                </td>
+              }
+            }
           </tr>
+          @if (expandable && isExpanded(rowIdx) && expandedRowTemplate) {
+            <tr class="expanded-detail-row">
+              <td [attr.colspan]="totalColumns" class="expanded-detail-cell">
+                <ng-container
+                  *ngTemplateOutlet="expandedRowTemplate; context: { $implicit: row, index: rowIdx }"
+                ></ng-container>
+              </td>
+            </tr>
+          }
         }
       } @else {
         <tr>
-          <td [attr.colspan]="columns.length" class="empty-cell">
+          <td [attr.colspan]="totalColumns" class="empty-cell">
             <oefa-empty-state
               [title]="emptyTitle"
               [description]="emptyDescription"

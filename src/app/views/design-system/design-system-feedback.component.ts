@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { OefaSpinnerComponent } from '../../shared/components/spinner/spinner.component';
 import { OefaButtonComponent } from '../../shared/components/button/button.component';
 import { OefaSkeletonComponent } from '../../shared/components/skeleton/skeleton.component';
+import { OefaPageLayoutComponent } from '../../shared';
 
 @Component({
   selector: 'app-design-system-feedback',
@@ -11,18 +12,12 @@ import { OefaSkeletonComponent } from '../../shared/components/skeleton/skeleton
     CommonModule,
     OefaSpinnerComponent,
     OefaButtonComponent,
-    OefaSkeletonComponent
+    OefaSkeletonComponent,
+    OefaPageLayoutComponent
   ],
   template: `
+  <oefa-page-layout title="Indicadores de Carga: Skeleton vs Spinner (Átomos)" subtitle="Componentes elementales de feedback de carga bajo norma WCAG 2.2." [fit]="false">
     <div class="ds-container">
-      <div class="ds-header">
-        <div>
-          <h2>⏳ Indicadores de Carga: Skeleton vs Spinner (Átomos)</h2>
-          <p class="subtitle">Componentes elementales de feedback de carga bajo norma WCAG 2.2.</p>
-        </div>
-        <span class="ds-badge">ÁTOMO</span>
-      </div>
-
       <!-- Tarjeta 0: Cuadro comparativo de uso (Skeleton vs Spinner) -->
       <div class="card ds-card rule-card">
         <div class="card-header">
@@ -53,7 +48,7 @@ import { OefaSkeletonComponent } from '../../shared/components/skeleton/skeleton
                 <li><strong>Micro-interacciones:</strong> Dentro de botones de acción o modales de guardado.</li>
               </ul>
               <div class="rule-code">
-                <code>&lt;oefa-spinner role="status" size="md" ... /&gt;</code>
+                <code>&lt;oefa-spinner size="md" message="Guardando..." /&gt;</code>
               </div>
             </div>
           </div>
@@ -64,7 +59,7 @@ import { OefaSkeletonComponent } from '../../shared/components/skeleton/skeleton
       <div class="card ds-card">
         <div class="card-header">
           <h3>1. Skeleton Loading (&lt;oefa-skeleton&gt;)</h3>
-          <span class="text-muted">Efecto Shimmer animado con variantes <code>text</code>, <code>rect</code> y <code>circle</code>.</span>
+          <span class="text-muted">Efecto Shimmer animado en GPU (<code>transform</code>) respetando <code>prefers-reduced-motion</code>, con variantes <code>text</code>, <code>rect</code> y <code>circle</code>.</span>
         </div>
         <div class="card-body">
           <div class="skeleton-showcase-grid">
@@ -104,7 +99,7 @@ import { OefaSkeletonComponent } from '../../shared/components/skeleton/skeleton
       <div class="card ds-card">
         <div class="card-header">
           <h3>2. Variantes de Spinner (&lt;oefa-spinner size="sm|md|lg"&gt;)</h3>
-          <span class="text-muted">Animación suave continua con color primario institucional <code>var(--oefa-primary-root)</code>.</span>
+          <span class="text-muted">Anillo indeterminado sobre <code>&lt;progress&gt;</code> nativo con <code>conic-gradient</code>, soporte <code>forced-colors</code> y desaceleración en <code>prefers-reduced-motion</code>.</span>
         </div>
         <div class="card-body">
           <div class="spinner-demo-grid">
@@ -131,7 +126,7 @@ import { OefaSkeletonComponent } from '../../shared/components/skeleton/skeleton
       <div class="card ds-card">
         <div class="card-header">
           <h3>3. Con Mensaje Informativo (Accesibilidad WCAG)</h3>
-          <span class="text-muted">Incorpora <code>role="status"</code> y texto oculto para lectores de pantalla.</span>
+          <span class="text-muted">Usa <code>&lt;progress&gt;</code> indeterminado nativo enlazado mediante <code>aria-labelledby</code> al mensaje visible (o <code>aria-label</code> por defecto).</span>
         </div>
         <div class="card-body">
           <div class="message-demo-box">
@@ -157,6 +152,7 @@ import { OefaSkeletonComponent } from '../../shared/components/skeleton/skeleton
         </div>
       </div>
     </div>
+        </oefa-page-layout>
   `,
   styles: [`
     .ds-container { display: flex; flex-direction: column; gap: 24px; }

@@ -2,16 +2,27 @@
   [type]="type"
   class="btn"
   [ngClass]="[variantClass, sizeClass]"
+  [class.btn-text-link-rich]="variant === 'text-link' && (subtitle || actionLabel)"
   [disabled]="disabled || loading"
   [title]="title"
   (click)="handleClick($event)">
-  @if (loading) {
-    <span class="spinner-small"></span>
-  } @else if (icon && iconPosition === 'left') {
-    <oefa-icon [name]="icon" [size]="iconSize" />
-  }
-  <ng-content />
-  @if (!loading && icon && iconPosition === 'right') {
-    <oefa-icon [name]="icon" [size]="iconSize" />
+  @if (variant === 'text-link' && (subtitle || actionLabel)) {
+    <span class="btn-link-title"><ng-content /></span>
+    @if (subtitle) {
+      <span class="btn-link-subtitle">{{ subtitle }}</span>
+    }
+    @if (actionLabel) {
+      <span class="btn-link-action">{{ actionLabel }}</span>
+    }
+  } @else {
+    @if (loading) {
+      <span class="spinner-small"></span>
+    } @else if (icon && iconPosition === 'left') {
+      <oefa-icon [name]="icon" [size]="iconSize" />
+    }
+    <ng-content />
+    @if (!loading && icon && iconPosition === 'right') {
+      <oefa-icon [name]="icon" [size]="iconSize" />
+    }
   }
 </button>

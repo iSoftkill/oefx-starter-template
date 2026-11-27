@@ -1,15 +1,19 @@
-import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+
+let nextSpinnerId = 0;
 
 @Component({
   selector: 'oefa-spinner',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './spinner.component.html',
-  styleUrls: ['./spinner.component.scss']
+  styleUrls: ['./spinner.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class OefaSpinnerComponent {
-  @Input() size: 'sm' | 'md' | 'lg' = 'md';
-  @Input() message: string = '';
-  @Input() fullscreen: boolean = false;
+  readonly size = input<'sm' | 'md' | 'lg'>('md');
+  readonly message = input<string>('');
+  readonly fullscreen = input<boolean>(false);
+
+  readonly messageId = `oefa-spinner-msg-${++nextSpinnerId}`;
 }

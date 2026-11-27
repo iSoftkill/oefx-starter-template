@@ -1,15 +1,14 @@
-<div 
-  class="oefa-spinner-container" 
-  [class.fullscreen]="fullscreen" 
-  role="status" 
-  [attr.aria-label]="message || 'Cargando contenido'"
+<div
+  class="oefa-spinner-container"
+  [class.fullscreen]="fullscreen()"
+  [attr.aria-busy]="fullscreen() ? 'true' : null"
 >
-  <div 
-    class="spinner-circle" 
-    [ngClass]="'spinner-' + size"
-  ></div>
-  @if (message) {
-    <span class="spinner-message">{{ message }}</span>
+  <progress
+    [class]="'spinner-circle spinner-' + size()"
+    [attr.aria-label]="message() ? null : 'Cargando contenido'"
+    [attr.aria-labelledby]="message() ? messageId : null"
+  ></progress>
+  @if (message()) {
+    <span [id]="messageId" class="spinner-message">{{ message() }}</span>
   }
-  <span class="sr-only">Cargando...</span>
 </div>

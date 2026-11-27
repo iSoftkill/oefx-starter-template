@@ -1,21 +1,16 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OefaDotBadgeComponent } from '../../shared/components/dot-badge/dot-badge.component';
+import { OefaPageLayoutComponent } from '../../shared';
+
 
 @Component({
   selector: 'app-design-system-dot-badge',
   standalone: true,
-  imports: [CommonModule, OefaDotBadgeComponent],
+  imports: [CommonModule, OefaDotBadgeComponent, OefaPageLayoutComponent],
   template: `
+  <oefa-page-layout title="Puntos Indicadores y Alertas (Átomos)" subtitle="Componente independiente &lt;oefa-dot-badge&gt; para estados en vivo, avisos contextuales, avatares, menús y pestañas." [fit]="false">
     <div class="ds-container">
-      <div class="ds-header">
-        <div>
-          <h2>🔴 Puntos Indicadores y Alertas (Átomos)</h2>
-          <p class="subtitle">Componente independiente &lt;oefa-dot-badge&gt; para estados en vivo, avisos contextuales, avatares, menús y pestañas.</p>
-        </div>
-        <span class="ds-badge">ÁTOMO</span>
-      </div>
-
       <!-- Tarjeta 1: Paleta Cromática y Estados -->
       <div class="card ds-card">
         <div class="card-header">
@@ -167,13 +162,21 @@ import { OefaDotBadgeComponent } from '../../shared/components/dot-badge/dot-bad
       <div class="card ds-card">
         <div class="card-header">
           <h3>4. Especificación de Uso y API</h3>
-          <span class="text-muted">Invocación simple y tipada mediante <code>&lt;oefa-dot-badge&gt;</code>.</span>
+          <span class="text-muted">Importación standalone e invocación tipada mediante <code>&lt;oefa-dot-badge&gt;</code>.</span>
         </div>
         <div class="card-body">
-          <pre class="code-block">&lt;!-- Punto básico rojo (default) --&gt;
+          <pre class="code-block">// 1. Importación en componente standalone (.ts)
+import &#123; OefaDotBadgeComponent &#125; from '../../shared';
+
+&#64;Component(&#123;
+  standalone: true,
+  imports: [OefaDotBadgeComponent]
+&#125;)
+
+&lt;!-- 2. Punto básico rojo (default: color="danger", size="md") --&gt;
 &lt;oefa-dot-badge /&gt;
 
-&lt;!-- Colores semánticos --&gt;
+&lt;!-- 3. Colores semánticos --&gt;
 &lt;oefa-dot-badge color="danger" /&gt;
 &lt;oefa-dot-badge color="warning" /&gt;
 &lt;oefa-dot-badge color="primary" /&gt;
@@ -181,11 +184,12 @@ import { OefaDotBadgeComponent } from '../../shared/components/dot-badge/dot-bad
 &lt;oefa-dot-badge color="info" /&gt;
 &lt;oefa-dot-badge color="neutral" /&gt;
 
-&lt;!-- Con tamaño y pulso animado --&gt;
-&lt;oefa-dot-badge color="danger" size="lg" [ping]="true" /&gt;</pre>
+&lt;!-- 4. Con tamaño, pulso animado y texto accesible (role="status") --&gt;
+&lt;oefa-dot-badge color="danger" size="lg" [ping]="true" ariaLabel="3 alertas críticas activas" /&gt;</pre>
         </div>
       </div>
     </div>
+</oefa-page-layout>
   `,
   styles: [`
     .ds-container { display: flex; flex-direction: column; gap: 24px; }
@@ -234,4 +238,4 @@ import { OefaDotBadgeComponent } from '../../shared/components/dot-badge/dot-bad
     }
   `]
 })
-export class DesignSystemDotBadgeComponent {}
+export class DesignSystemDotBadgeComponent { }

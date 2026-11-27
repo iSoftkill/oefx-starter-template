@@ -52,25 +52,61 @@ import { OefaEmptyStateComponent } from '../../shared/components/empty-state/emp
         </div>
       </div>
 
-      <!-- Tarjeta 3: Variantes de Icono Disponibles -->
+      <!-- Tarjeta 3: Estados de Error y Advertencia (Conexión / BD) -->
       <div class="card ds-card">
         <div class="card-header">
-          <h3>3. Iconos Temáticos Incorporados</h3>
-          <span class="text-muted">Iconos vectoriales limpios sin dependencias externas: <code>icon="search | inbox | folder | alert"</code>.</span>
+          <h3>3. Estados de Error y Advertencia (variante="error | advertencia")</h3>
+          <span class="text-muted">Diferenciación visual con botón de reintento ante fallos de servidor o datos incompletos.</span>
         </div>
         <div class="card-body">
           <div class="icons-grid">
             <div class="icon-item">
-              <oefa-empty-state icon="search" title="search" [compact]="true"></oefa-empty-state>
+              <oefa-empty-state
+                variante="error"
+                titulo="Error de conexión"
+                descripcion="No fue posible conectar con la base de datos."
+                textoAccion="Reintentar"
+                [compacto]="true">
+              </oefa-empty-state>
             </div>
             <div class="icon-item">
-              <oefa-empty-state icon="inbox" title="inbox" [compact]="true"></oefa-empty-state>
+              <oefa-empty-state
+                variante="advertencia"
+                titulo="Información incompleta"
+                descripcion="Algunos registros no pudieron ser sincronizados."
+                textoAccion="Actualizar"
+                [compacto]="true">
+              </oefa-empty-state>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta 4: Iconos Temáticos Incorporados -->
+      <div class="card ds-card">
+        <div class="card-header">
+          <h3>4. Iconos Temáticos Incorporados</h3>
+          <span class="text-muted">Iconos vectoriales limpios sin dependencias externas: <code>icono="search | inbox | folder | alert | database | wifi-off"</code>.</span>
+        </div>
+        <div class="card-body">
+          <div class="icons-grid">
+            <div class="icon-item">
+              <oefa-empty-state icono="search" titulo="search" [compacto]="true"></oefa-empty-state>
             </div>
             <div class="icon-item">
-              <oefa-empty-state icon="folder" title="folder" [compact]="true"></oefa-empty-state>
+              <oefa-empty-state icono="inbox" titulo="inbox" [compacto]="true"></oefa-empty-state>
             </div>
             <div class="icon-item">
-              <oefa-empty-state icon="alert" title="alert" [compact]="true"></oefa-empty-state>
+              <oefa-empty-state icono="folder" titulo="folder" [compacto]="true"></oefa-empty-state>
+            </div>
+            <div class="icon-item">
+              <oefa-empty-state icono="alert" titulo="alert" [compacto]="true"></oefa-empty-state>
+            </div>
+            <div class="icon-item">
+              <oefa-empty-state icono="database" titulo="database" [compacto]="true"></oefa-empty-state>
+            </div>
+            <div class="icon-item">
+              <oefa-empty-state icono="wifi-off" titulo="wifi-off" [compacto]="true"></oefa-empty-state>
             </div>
           </div>
         </div>
@@ -133,4 +169,4 @@ import { OefaEmptyStateComponent } from '../../shared/components/empty-state/emp
     }
   `]
 })
-export class DesignSystemEmptyStatesComponent {}
+export class DesignSystemEmptyStatesComponent { }

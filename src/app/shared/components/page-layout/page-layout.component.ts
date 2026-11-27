@@ -14,7 +14,8 @@ export type PageLayoutVariant = 'standard' | 'compact' | 'fluid';
   standalone: true,
   imports: [CommonModule, OefaPageHeaderComponent],
   templateUrl: './page-layout.component.html',
-  styleUrls: ['./page-layout.component.scss']
+  styleUrls: ['./page-layout.component.scss'],
+  host: { '[attr.title]': 'null' }
 })
 export class OefaPageLayoutComponent {
   @Input() title: string = '';
